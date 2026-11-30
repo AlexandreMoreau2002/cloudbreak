@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "resume": "La 1.0.2 est publiée sur l’App Store. Le suivi PostHog est en place ; la suite : compléter les mesures et fiabiliser l’achat (1.0.3).",
   "envs": [
     {
@@ -8,7 +8,7 @@
       "items": [
         { "svc": "mobile", "version": "1.0.2 (build 12)", "etat": "ok", "detail": "App Store, tag v1.0.2 ; réception PostHog confirmée" },
         { "svc": "backend", "version": "1.2.0", "etat": "ok", "detail": "console admin ; événements PostHog reçus, Sentry à vérifier" },
-        { "svc": "ops", "version": "1.2.1", "etat": "ok", "detail": "pages légales à jour et console /admin" }
+        { "svc": "ops", "version": "1.2.2", "etat": "ok", "detail": "pages légales à jour et console /admin" }
       ]
     },
     {
@@ -17,7 +17,7 @@
       "items": [
         { "svc": "mobile", "version": "identique à la prod", "etat": "ok", "detail": "1.0.2" },
         { "svc": "backend", "version": "identique à la prod", "etat": "ok", "detail": "1.2.0" },
-        { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.2.1, console branchée sur les sources de prod" }
+        { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.2.2, console branchée sur les sources de prod" }
       ]
     }
   ],
@@ -93,7 +93,8 @@
         { "t": "Console d'admin (lecture seule)", "d": "Alertes, version déployée, KPIs, tableau de bord", "svc": ["ops", "backend"], "etat": "prod", "note": "En prod depuis la 1.1.0 (backend et ops)." },
         { "t": "Surveillance étendue", "d": "Ops prod, dev, crons, métriques du serveur", "svc": ["backend", "ops"], "etat": "prod" },
         { "t": "Offrir Premium depuis la console", "d": "Recherche par email (v1 de la console)", "svc": ["ops", "backend"], "etat": "prod", "note": "En prod depuis la 1.1.0, avec journal d'audit." },
-        { "t": "Compter aussi les utilisateurs sans compte", "d": "Console : utilisateurs (anonymes inclus), comptes et usage, 3 mesures séparées", "svc": ["ops", "backend"], "etat": "prod" }
+        { "t": "Compter aussi les utilisateurs sans compte", "d": "Console : utilisateurs (anonymes inclus), comptes et usage, 3 mesures séparées", "svc": ["ops", "backend"], "etat": "prod" },
+        { "t": "Console : rester connecté", "d": "Plus de faux « Accès refusé » ; la session se renouvelle toute seule", "svc": ["ops"], "etat": "prod" }
       ]
     },
     {

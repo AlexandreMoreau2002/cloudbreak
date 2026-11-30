@@ -8,7 +8,7 @@
 - **1.0.0 / build 10** est publique sur l'App Store depuis le 2026-11-13.
 - **1.0.1 / build 11** (groupe « Cloudbreak Premium », abonnements mensuel et annuel) est **approuvée par Apple**. Les achats fonctionnent (confirmation d'Alexandre le 2026-11-27).
 - **1.0.2 / build 12** (`release/1.0.2`, commit `a1ee0f9`) est **publiée sur l’App Store** (2026-11-27, vérifiée sur la fiche publique) ; livrée dans `main` avec le tag `v1.0.2` ; la déclaration « Confidentialité de l'app » est publiée et à jour. Elle embarque Sentry et PostHog, le correctif du clavier OTP et celui de la suppression de compte. Elle ne contient **aucun correctif du paywall**.
-- Backend en prod en **1.2.0**, ops en **1.2.1** (`main`).
+- Backend en prod en **1.2.0**, ops en **1.2.2** (`main`).
 
 ## 0. Suivi après publication de la 1.0.2
 

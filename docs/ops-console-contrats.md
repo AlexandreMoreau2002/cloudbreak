@@ -9,7 +9,7 @@
 |---|---|
 | Métriques serveur | **Pas d'agent Better Stack** (le VPS n'a pas la marge de RAM). Un script cron léger sur le VPS envoie un relevé au backend **toutes les 15 min** (CPU, RAM, swap, disque). Le backend garde le dernier relevé et 24 h d'historique ; la console les affiche. |
 | Alertes serveur | Le même script envoie un heartbeat Better Stack : succès si aucun seuil n'est franchi, `/fail` sinon. Un heartbeat manquant (script mort, VPS arrêté) alerte aussi. Seuils : disque > 85 %, RAM **disponible** < 10 %, swap > 75 %. **Pas d'alerte CPU.** Délai de détection ≤ 30 min (le NFR7 de 2 min vaut pour les moniteurs d'uptime, pas pour le serveur). |
-| Session de la console | Connexion Supabase **faite côté serveur ops** ; session en **cookie httpOnly, Secure, SameSite=Lax**. Le navigateur ne lit jamais le JWT. Le serveur ops le vérifie (JWKS) et le **transmet au backend** en `Authorization: Bearer`. Aucun CORS à ajouter au backend. |
+| Session de la console | Connexion Supabase **faite côté serveur ops** ; session en **cookie httpOnly, Secure, SameSite=Lax**. Le navigateur ne lit jamais le JWT. Le serveur ops le vérifie (JWKS) et le **transmet au backend** en `Authorization: Bearer`. Aucun CORS à ajouter au backend. **Session sans limite pratique** (décidé le 2026-11-30) : cookie de 400 jours, maximum des navigateurs, prolongé à chaque renouvellement du jeton. |
 | Qui lit quoi | Inchangé (`ops-console-stories.md` §2) sauf : **les jauges Serveur viennent du backend** (`overview.server`), pas de Better Stack. Si l'API est en panne, les jauges passent en gris « Inconnu » (le moniteur d'uptime signale déjà la panne). |
 
 ## 2. Flux
@@ -22,7 +22,12 @@ Serveur ops ──▶ cookie httpOnly posé ; redirection vers /[locale]/admin
 Chaque requête /admin/** et /api/admin/** :
   cookie → JWT → vérif JWKS (iss, aud, exp) → app_metadata.role == "admin"
          → sub ∈ ADMIN_USER_IDS → sinon : page « accès refusé » neutre (403), aucune donnée
-Session expirée : refresh côté serveur ; s'il échoue → écran « session expirée » (ACC-02)
+Jeton expiré : renouvellement côté serveur, nouveau cookie (400 jours)
+  Supabase refuse (400/403) → page de connexion (pas d'écran « session expirée » : ACC-02 retiré)
+  Panne (réseau, 5xx, 429, JWKS) → écran « Réessayer » / API 503, session conservée, aucune donnée
+GET de la connexion avec session admin valide → /[locale]/admin
+Déconnexion : session annulée chez Supabase (scope=local) puis cookie supprimé
+Erreurs jose comparées par `code`, jamais par `name` (renommé par la minification)
 ```
 
 ### 2.2 Lecture des données
