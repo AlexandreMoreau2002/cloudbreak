@@ -33,10 +33,15 @@
 
 1. Rendre la recherche de sommets tolérante aux fautes de frappe, accents et variantes proches, sans dégrader la pertinence.
 2. Préparer les sommets saisis à la main avec une colonne `source` (`seed` ou `manual`), puis ajouter la tour Eiffel (environ 330 m, Paris).
+3. Traduire « Oui » / « Non », écrits en dur dans `ConditionsSection.tsx` et `ScoreDetails.tsx` (visibles en anglais).
 
 ## 4. Ops console (alertes, versions, KPIs, admin)
 
 Chantier cadré en **Epic 10** (`_bmad-output/planning-artifacts/epics.md`, entrées `10-*` dans `sprint-status.yaml`) ; besoins et décisions dans `docs/ops-dashboard-besoins.md`. Le détail et les prérequis par story sont dans `TODO.ops.md`. Ordre : 10.2 `/version` → 10.1 alertes → 10.3 backend admin lecture seule → 10.4 dashboard v0 → 10.5 (v1) recherche email et offrir Premium.
+
+## 5. Android — Play Store (visé 2027, pas commencé)
+
+Constats, bugs du premier build et ordre conseillé : `docs/android-play-store/note.md`. Échéance Google à connaître : statut commerçant à déclarer avant le **2027-02-01** (à revérifier).
 
 ## Notes à conserver
 

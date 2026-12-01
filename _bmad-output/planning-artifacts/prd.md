@@ -133,7 +133,7 @@ Ce tableau positionne le projet dans son contexte technique et stratégique — 
 - Timeline visuelle altitude de la couche sur 12-24h
 - Résumé météo général enrichi hors-saison
 - Amélioration algo par régression logistique sur données terrain
-- Android
+- Android : mise en production sur le Play Store visée en 2027, avec connexion Google (aussi proposée sur iOS) — voir `docs/android-play-store/note.md`
 - **Dashboard Ops Admin web** (remplacé par l'Epic 10 « Ops console », voir `docs/ops-dashboard-besoins.md`) : interface admin unifiée (Next.js, DA Cloudbreak dark) déployée comme service dans Dokploy — métriques temps réel (réponses 200/5xx, latence P50/P95/P99, requêtes/min, cache météo hits/misses, quotas utilisateurs), statut services (FastAPI, PostgreSQL, Redis, Traefik), conversions Premium et utilisateurs actifs via PostHog API. Données exposées par un endpoint `/admin/metrics` protégé côté backend. BetterStack + PostHog natifs suffisent au MVP — ce dashboard est pertinent quand l'app a des volumes réels à visualiser.
 - **Contribution utilisateur de spots** : l'user soumet coordonnées GPS + nom depuis l'app → LLM (Claude Haiku) normalise (slug, capitalisation, déduplication probable) → altitude via Open-Meteo Elevation → insertion en DB avec modération légère
 - **Cron mensuel de sync OSM** : relancer `generate_peaks.py` automatiquement 1x/mois pour récupérer les nouveaux sommets/viewpoints ajoutés dans OpenStreetMap et mettre à jour `peaks_data.json`
