@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "resume": "La 1.0.2 est publiée sur l’App Store. Le suivi PostHog est en place ; la suite : compléter les mesures et fiabiliser l’achat (1.0.3).",
   "envs": [
     {
@@ -95,6 +95,20 @@
         { "t": "Offrir Premium depuis la console", "d": "Recherche par email (v1 de la console)", "svc": ["ops", "backend"], "etat": "prod", "note": "En prod depuis la 1.1.0, avec journal d'audit." },
         { "t": "Compter aussi les utilisateurs sans compte", "d": "Console : utilisateurs (anonymes inclus), comptes et usage, 3 mesures séparées", "svc": ["ops", "backend"], "etat": "prod" },
         { "t": "Console : rester connecté", "d": "Plus de faux « Accès refusé » ; la session se renouvelle toute seule", "svc": ["ops"], "etat": "prod" }
+      ]
+    },
+    {
+      "id": "Android",
+      "titre": "Play Store",
+      "etat": "planifiee",
+      "date": "2027",
+      "ou": "premier essai fait",
+      "features": [
+        { "t": "Compte Play et test fermé", "d": "Statut commerçant avant le 1er février 2027 ; 12 testeurs pendant 14 jours", "svc": ["mobile"], "etat": "todo" },
+        { "t": "App Android propre", "d": "Build du Store, clavier, barres système, icône", "svc": ["mobile"], "etat": "todo" },
+        { "t": "Abonnement Google Play", "svc": ["mobile", "backend", "ops"], "etat": "todo" },
+        { "t": "Connexion avec Google", "d": "Sur Android et iOS", "svc": ["mobile", "ops"], "etat": "todo" },
+        { "t": "Notifications, liens de sommets et pages légales", "svc": ["mobile", "ops"], "etat": "todo" }
       ]
     },
     {
