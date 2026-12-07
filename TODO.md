@@ -10,36 +10,47 @@
 - **1.0.2 / build 12** (`release/1.0.2`, commit `a1ee0f9`) est **publiée sur l’App Store** (2026-11-27, vérifiée sur la fiche publique) ; livrée dans `main` avec le tag `v1.0.2` ; la déclaration « Confidentialité de l'app » est publiée et à jour. Elle embarque Sentry et PostHog, le correctif du clavier OTP et celui de la suppression de compte. Elle ne contient **aucun correctif du paywall**.
 - Backend en prod en **1.2.0**, ops en **1.2.2** (`main`).
 
-## 0. Suivi après publication de la 1.0.2
+## 0. PRIORITÉ — Fiabiliser le score (Epic 11)
+
+Le score rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours) et favorise les sommets pris dans le nuage. Plan complet et stories 11.1 à 11.5 : [`docs/fiabilite-meteo/plan.md`](docs/fiabilite-meteo/plan.md). Plan figé, décisions D1 à D7 tranchées le 2026-12-07 : le score est soit la chance d'être au-dessus d'une couche qui couvre la vallée, soit 0 quand on voit le ciel ; pas de verdict « incertain » ; aucune compat avec les apps publiées ; formule en vallée (D5) autorisée. Fonctionnement et historique du score : [`docs/contexte/score-fonctionnement.md`](docs/contexte/score-fonctionnement.md) (à créer en 11.0), à mettre à jour dans chaque story qui touche la formule (11.4 surtout).
+
+0. 11.0 doc : référence du score (données, formules, diagrammes Mermaid, workflow demande → affichage sur le cas du 6/12 au Moucherotte, historique par version), écrite avant 11.1 puis tenue à jour par chaque story qui change la formule.
+1. 11.1 backend : plus de valeurs par défaut ni de sentinelle 5000, codes `none.clear_sky` / `none.overcast_summit`, cellule « indisponible » (technique, jamais un faux 0) si une donnée critique manque.
+2. 11.2 mobile : nouveau contrat sans compat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible (livré avec le backend 1.3.0).
+3. 11.3 backend : profil de vallée (anneau de 8 points, niveaux bas).
+4. 11.4 backend : émergence du sommet, formule en vallée et règle brouillard.
+5. 11.5 : banc de recette sur cas observés avant toute campagne d'influence.
+
+## 1. Suivi après publication de la 1.0.2
 
 1. Compléter la recette PostHog sur un parcours App Store contrôlé : recherche, paywall, favoris et validation terrain (onboarding complet et choix d'un sommet reçus le 2026-11-27). État et liens : `docs/posthog-analytics/configuration-production-2026-11-27.md`. Séparer test/TestFlight/public avant toute conclusion produit ; revoir les filtres mobiles 1.0.2/build 12 à la prochaine version.
 2. Préparer l'instrumentation du funnel complet : identité commune sans profils, score réellement vu/check intentionnel, résultats auth et cycle d'abonnement vérifiés. Détail : audit de code PostHog, sections 2 à 6. Laisser mûrir les cohortes J7/J30 ; N/A ne signifie pas 0%.
 3. Vérifier la réception Sentry (backend et mobile).
 
-## 1. Documentation de mise en production (à faire en parallèle)
+## 2. Documentation de mise en production (à faire en parallèle)
 
 1. Écrire une checklist réutilisable de post-MEP : app installée depuis le store, score, création de compte, paywall/achat, logs, crons, `/health` et critères de retour arrière.
 2. Documenter le workflow dev → MEP, avec les schémas Mermaid : feature → `develop` → `release/X.Y.Z` → QA TestFlight → `main` → tag/GitHub Release → report vers `develop`, hotfix compris.
 3. Les apps Dokploy prod backend et ops n'ont **pas de webhook** (déploiement par `application.deploy` après le merge dans `main`) : décider d'en ajouter ou non.
 
-## 2. Préparer la 1.0.3 — fiabiliser le paywall
+## 3. Préparer la 1.0.3 — fiabiliser le paywall
 
 1. Reproduire avec les logs appareil (`idevicesyslog`) les problèmes d'achat et du bouton « Cloudbreak Pro » : crash/gel intermittent, mensuel qui reste en chargement et absence de feuille Apple.
 2. Corriger le cycle d'achat : finir proprement une transaction refusée ou invalide, afficher une erreur actionnable et recharger l'abonnement/fermer le paywall dès que StoreKit confirme l'achat.
 3. Corriger les régressions de compte : rejouer l'onboarding après suppression et masquer « Supprimer le compte » pour une session anonyme.
 4. Uniformiser le nom **Premium** dans l'app, les traductions et les métadonnées App Store (ne plus afficher « Pro »).
 
-## 3. Prochaines améliorations produit
+## 4. Prochaines améliorations produit
 
 1. Rendre la recherche de sommets tolérante aux fautes de frappe, accents et variantes proches, sans dégrader la pertinence.
 2. Préparer les sommets saisis à la main avec une colonne `source` (`seed` ou `manual`), puis ajouter la tour Eiffel (environ 330 m, Paris).
 3. Traduire « Oui » / « Non », écrits en dur dans `ConditionsSection.tsx` et `ScoreDetails.tsx` (visibles en anglais).
 
-## 4. Ops console (alertes, versions, KPIs, admin)
+## 5. Ops console (alertes, versions, KPIs, admin)
 
 Chantier cadré en **Epic 10** (`_bmad-output/planning-artifacts/epics.md`, entrées `10-*` dans `sprint-status.yaml`) ; besoins et décisions dans `docs/ops-dashboard-besoins.md`. Le détail et les prérequis par story sont dans `TODO.ops.md`. Ordre : 10.2 `/version` → 10.1 alertes → 10.3 backend admin lecture seule → 10.4 dashboard v0 → 10.5 (v1) recherche email et offrir Premium.
 
-## 5. Android — Play Store (visé 2027, pas commencé)
+## 6. Android — Play Store (visé 2027, pas commencé)
 
 Constats, bugs du premier build et ordre conseillé : `docs/android-play-store/note.md`. Échéance Google à connaître : statut commerçant à déclarer avant le **2027-02-01** (à revérifier).
 
