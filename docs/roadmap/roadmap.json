@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01",
-  "resume": "La 1.0.2 est publiée sur l’App Store. Le suivi PostHog est en place ; la suite : compléter les mesures et fiabiliser l’achat (1.0.3).",
+  "updated": "2026-12-07",
+  "resume": "Priorité n°1 : fiabiliser le score, qui rate aujourd’hui les vraies mers de nuages. Son fonctionnement actuel est documenté ; la suite : plus de faux « Pas de nuages », puis un calcul basé sur la vallée.",
   "envs": [
     {
       "nom": "Production",
@@ -22,6 +22,7 @@
     }
   ],
   "attention": [
+    { "niveau": "todo", "texte": "Score : rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours). Correction en cours (Epic 11), campagne d’influence différée jusqu’au banc de recette." },
     { "niveau": "todo", "texte": "PostHog : dashboard en place ; compléter les parcours mesurés et séparer les données de test. Réception Sentry à vérifier." }
   ],
   "versions": [
@@ -62,16 +63,29 @@
       "date": "2026-11-27",
       "ou": "App Store",
       "features": [
-        {"t": "Politique de confidentialité à jour", "d": "Décrit le suivi des erreurs et des usages, en ligne depuis le 2026-11-26", "svc": ["ops"], "etat": "prod"},
+        { "t": "Politique de confidentialité à jour", "d": "Décrit le suivi des erreurs et des usages, en ligne depuis le 2026-11-26", "svc": ["ops"], "etat": "prod" },
         { "t": "Suivi des erreurs et des usages", "d": "Sentry (erreurs) et PostHog (analytics)", "svc": ["mobile", "backend"], "etat": "prod", "note": "Backend déjà en prod (1.1.0)." },
         { "t": "Clavier du code de connexion", "d": "Se ferme tout seul et ne masque plus le bouton", "svc": ["mobile"], "etat": "prod" },
         { "t": "Suppression de compte", "d": "La fenêtre se ferme et une session invité s'ouvre", "svc": ["mobile"], "etat": "prod" }
       ]
     },
     {
+      "id": "Score fiable",
+      "titre": "Fiabiliser la prédiction",
+      "etat": "prochaine",
+      "ou": "Backend 1.3.0 + app mobile, livrés ensemble",
+      "features": [
+        { "t": "Plus de faux « Pas de nuages »", "d": "Une donnée manquante s’affiche comme indisponible, jamais comme un ciel dégagé", "svc": ["backend", "mobile"], "etat": "todo" },
+        { "t": "Soleil seulement quand on voit le ciel", "d": "Nouvel affichage du score dans l’app", "svc": ["mobile"], "etat": "todo" },
+        { "t": "La vallée mesurée", "d": "Huit points autour du sommet, couches basses comprises", "svc": ["backend"], "etat": "todo" },
+        { "t": "Sommet au-dessus de la couche", "d": "Le score dit si le sommet émerge ; brouillard en vallée pris en compte", "svc": ["backend"], "etat": "todo" },
+        { "t": "Banc de recette", "d": "Comparaison avec des observations webcam et terrain", "svc": ["backend"], "etat": "todo" }
+      ]
+    },
+    {
       "id": "1.0.3",
       "titre": "Fiabiliser l'achat",
-      "etat": "prochaine",
+      "etat": "planifiee",
       "date": "après la 1.0.2",
       "ou": "à préparer",
       "features": [
@@ -128,6 +142,7 @@
     }
   ],
   "chantiers": [
+    { "nom": "Fiabilité du score", "fait": 1, "total": 6, "note": "Fonctionnement actuel documenté ; formule pas encore modifiée" },
     { "nom": "Score et consultation", "fait": 5, "total": 6, "note": "Reste le message hors-saison" },
     { "nom": "Compte", "fait": 11, "total": 11 },
     { "nom": "Abonnement", "fait": 5, "total": 5 },

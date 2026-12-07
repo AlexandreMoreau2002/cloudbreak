@@ -218,6 +218,10 @@ Les utilisateurs peuvent confirmer ou infirmer une prévision depuis le terrain 
 Les nouveaux utilisateurs complètent le parcours d'onboarding narratif (storytelling Dolomites → solution → permissions). L'app gère gracieusement l'absence de réseau avec cache TTL 2-3h, bandeau d'âge des données et message d'indisponibilité clair.
 **FRs couverts :** FR30, FR31, FR32, FR33, FR34
 
+### Epic 11: Fiabilité de la prédiction
+L'utilisateur reçoit un score fiable : soit la chance d'être au-dessus d'une couche basse qui couvre la vallée, soit 0 quand on voit le ciel, et jamais un faux « Pas de nuages » faute de données. Priorité n°1 depuis le 2026-12-07. Plan figé et décisions D1 à D7 : `docs/fiabilite-meteo/plan.md`.
+**FRs couverts :** FR1, FR2, FR3 (fiabilité du verdict, du score et des variables affichées ; sans nouvelle FR)
+
 ### Epic 10: Ops console
 L'administrateur (Alex) est alerté en moins de 2 minutes quand un service, un cron ou le serveur tombe, voit en un écran la version déployée et les KPIs clés (utilisateurs, abonnements, checks/jour) sur dev et prod, puis (v1) peut offrir Premium par email avec journal d'audit. Remplace la story 1.6 et absorbe la 1.5.
 **FRs couverts :** FR35, FR36, FR37 (NFR7)
@@ -1270,3 +1274,22 @@ So that I can support users and offer free access without touching the database 
 ---
 
 ✅ **Epic 10 — 5 stories (10.1 à 10.4 en v0 lecture seule, 10.5 en v1)**
+
+---
+
+## Epic 11: Fiabilité de la prédiction
+
+Le score V0 (backend 1.2.0) rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours) et favorise les sommets pris dans le nuage. Cas de recette : 6/12/2026 à 12 h, Moucherotte (1 901 m) au-dessus de Grenoble : la prod affiche « Pas de nuages », attendu `high` ≈ 95. **Le détail des stories, des causes et des décisions D1 à D7 (tranchées par Alex le 2026-12-07) fait foi dans `docs/fiabilite-meteo/plan.md`** ; cette section n'en est que le sommaire. Fonctionnement du score et historique par version : `docs/contexte/score-fonctionnement.md`.
+
+**Contraintes communes :** aucune compatibilité avec les apps publiées (D2, backend 1.3.0 et mobile livrés ensemble) ; « indisponible » est un état technique, jamais un verdict ; toute story qui touche la formule, ses entrées ou ses sorties met à jour `docs/contexte/score-fonctionnement.md` dans sa propre PR.
+
+| Story | Zone | Résultat attendu | Statut |
+|---|---|---|---|
+| 11.0 Doc — référence du score | racine | `docs/contexte/score-fonctionnement.md` décrit la V0 (données, formules, diagrammes, cas du 6/12, historique) | done (2026-12-07) |
+| 11.1 Plus de faux zéro | backend | plus de sentinelle 5000 ni de valeurs par défaut ; `none.clear_sky` / `none.overcast_summit` ; cellule indisponible | backlog |
+| 11.2 Contrat du score | mobile | nouveau contrat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible | backlog |
+| 11.3 Profil de vallée | backend | anneau de 8 points à 8 km, niveaux 1000 à 700 hPa, maille la plus basse = vallée | backlog |
+| 11.4 Émergence du sommet | backend | haut de couche ≤ sommet − 150 m, formule en vallée, inversion vallée, règle brouillard | backlog |
+| 11.5 Banc de recette | backend | rejeu V0/V1 sur 10 à 20 cas observés, `best_match` contre `meteofrance_seamless` | backlog |
+
+✅ **Epic 11 — 6 stories (11.0 à 11.5)**

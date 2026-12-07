@@ -174,6 +174,20 @@ development_status:
   epic-10-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────
+  # EPIC 11: Fiabilité de la prédiction (priorité n°1 depuis le 2026-12-07)
+  # Plan figé, décisions D1-D7 : docs/fiabilite-meteo/plan.md
+  # Référence du score : docs/contexte/score-fonctionnement.md
+  # ─────────────────────────────────────────────────────────────
+  epic-11: in-progress
+  11-0-doc-reference-score: done  # 2026-12-07, repo racine : docs/contexte/score-fonctionnement.md (V0 / backend 1.2.0, cas du 6/12 rejoué)
+  11-1-plus-de-faux-zero: backlog
+  11-2-mobile-contrat-score: backlog
+  11-3-profil-vallee: backlog
+  11-4-emergence-sommet: backlog
+  11-5-banc-recette: backlog
+  epic-11-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
   # MAINTENANCE: Score hebdomadaire, cache et erreurs 429
   # Correctif transverse sans nouvelle story : résout les entrées TODO quota/cache/rafale.
   # PRs liées : backend #31, mobile #47, racine #3 (à merger dans cet ordre).

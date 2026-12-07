@@ -12,9 +12,8 @@
 
 ## 0. PRIORITÉ — Fiabiliser le score (Epic 11)
 
-Le score rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours) et favorise les sommets pris dans le nuage. Plan complet et stories 11.1 à 11.5 : [`docs/fiabilite-meteo/plan.md`](docs/fiabilite-meteo/plan.md). Plan figé, décisions D1 à D7 tranchées le 2026-12-07 : le score est soit la chance d'être au-dessus d'une couche qui couvre la vallée, soit 0 quand on voit le ciel ; pas de verdict « incertain » ; aucune compat avec les apps publiées ; formule en vallée (D5) autorisée. Fonctionnement et historique du score : [`docs/contexte/score-fonctionnement.md`](docs/contexte/score-fonctionnement.md) (à créer en 11.0), à mettre à jour dans chaque story qui touche la formule (11.4 surtout).
+Le score rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours) et favorise les sommets pris dans le nuage. Plan complet et stories 11.1 à 11.5 : [`docs/fiabilite-meteo/plan.md`](docs/fiabilite-meteo/plan.md). Plan figé, décisions D1 à D7 tranchées le 2026-12-07 : le score est soit la chance d'être au-dessus d'une couche qui couvre la vallée, soit 0 quand on voit le ciel ; pas de verdict « incertain » ; aucune compat avec les apps publiées ; formule en vallée (D5) autorisée. Fonctionnement et historique du score : [`docs/contexte/score-fonctionnement.md`](docs/contexte/score-fonctionnement.md) (V0 documentée en 11.0), à mettre à jour dans chaque story qui touche la formule (11.4 surtout).
 
-0. 11.0 doc : référence du score (données, formules, diagrammes Mermaid, workflow demande → affichage sur le cas du 6/12 au Moucherotte, historique par version), écrite avant 11.1 puis tenue à jour par chaque story qui change la formule.
 1. 11.1 backend : plus de valeurs par défaut ni de sentinelle 5000, codes `none.clear_sky` / `none.overcast_summit`, cellule « indisponible » (technique, jamais un faux 0) si une donnée critique manque.
 2. 11.2 mobile : nouveau contrat sans compat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible (livré avec le backend 1.3.0).
 3. 11.3 backend : profil de vallée (anneau de 8 points, niveaux bas).
@@ -58,4 +57,5 @@ Constats, bugs du premier build et ordre conseillé : `docs/android-play-store/n
 
 - Le premier groupe d'abonnements Apple devait être envoyé avec une nouvelle version : c'est la raison de la 1.0.1.
 - Licence Open-Meteo mise de côté par Alexandre le 2026-11-27 (l'API gratuite exclut les apps avec abonnement, [conditions](https://open-meteo.com/en/terms) ; crédit CC BY 4.0 dans les CGU seulement).
+- Doublons « 2 » dans `ops` (copies créées par Finder/iCloud) : 5 fichiers non suivis, identiques aux originaux, supprimés le 2026-12-07 (`admin/unavailable/page 2.tsx` et son test, `e2e/fake-supabase 2.mjs`, `e2e/session.spec 2.ts`, `http/ops-session 2.http`). Surveiller leur réapparition (`git status` dans `ops`) ; `coverage/` en contient aussi, sans conséquence car ignoré par git.
 - Les sujets post-MVP (receipts Expo, alerte régionale, message hors-saison, growth) restent hors de ce plan court terme.

@@ -1,5 +1,7 @@
 # Algorithme de score
 
+> Explication détaillée, diagrammes, exemple chiffré du 6/12/2026 et historique par version : [`score-fonctionnement.md`](score-fonctionnement.md).
+
 Sorti de `CLAUDE.md` pour alléger le contexte chargé à chaque session. Ce fichier fait autorité sur son sujet.
 
 ### Algorithme de score (`backend/app/domain/`)

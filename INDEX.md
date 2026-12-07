@@ -23,6 +23,7 @@
 |---|---|
 | [`docs/business-legal.md`](docs/business-legal.md) | StoreKit 2 (flux paiement, commission Apple 15/30%), structure juridique (particulier → micro-entreprise), gestion des remboursements Apple, prérequis pour lancer l'app |
 | [`docs/fiabilite-meteo/plan.md`](docs/fiabilite-meteo/plan.md) | **Priorité n°1** — plan Epic 11 pour fiabiliser la détection de mer de nuages (causes, décisions D1-D7 tranchées le 2026-12-07, stories 11.0 doc de référence du score puis 11.1-11.5), avec les audits Moucherotte et Vercors/Bauges et leurs données rejouables |
+| [`docs/contexte/score-fonctionnement.md`](docs/contexte/score-fonctionnement.md) | Référence du fonctionnement du score (V0, backend 1.2.0) : données, formules, diagrammes Mermaid, workflow de bout en bout avec le cas du 6/12/2026 au Moucherotte, historique par version. À mettre à jour dans chaque story qui touche la formule |
 | [`docs/lexique-technique.md`](docs/lexique-technique.md) | Glossaire des termes météo et techniques utilisés dans le projet (inversion, cloud base, Skew-T, etc.) |
 | [`docs/sources-et-outils.md`](docs/sources-et-outils.md) | Sources de données météo (Open-Meteo, Météo-France AROME), outils et APIs utilisés |
 | [`docs/product-ideas.md`](docs/product-ideas.md) | Carnet d'idées produit, acquisition, données et opérations — pistes non encore validées |

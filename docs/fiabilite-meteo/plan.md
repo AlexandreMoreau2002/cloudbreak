@@ -1,6 +1,6 @@
 # Plan — fiabiliser la détection de mer de nuages (Epic 11)
 
-**Priorité n°1 depuis le 2026-12-07.** Statut : **plan figé**, décisions D1 à D7 tranchées par Alex le 2026-12-07, aucun code écrit. Alex lance lui-même le développement. On coche et on retire au fil de l'eau. Preuves et données : [audit du Moucherotte](audit-moucherotte-2026-12-06.md) et [contre-enquête Vercors et Bauges](contre-enquete-deux-bassins-2026-12-06.md). Fonctionnement du score, formules et historique par version : [`docs/contexte/score-fonctionnement.md`](../contexte/score-fonctionnement.md), **créée par la story 11.0** (pas encore écrite), puis **mise à jour dans chaque story qui touche la formule, ses entrées ou ses sorties** (11.1, 11.3 et surtout 11.4).
+**Priorité n°1 depuis le 2026-12-07.** Statut : **plan figé**, décisions D1 à D7 tranchées par Alex le 2026-12-07, aucun code écrit. Alex lance lui-même le développement. On coche et on retire au fil de l'eau. Preuves et données : [audit du Moucherotte](audit-moucherotte-2026-12-06.md) et [contre-enquête Vercors et Bauges](contre-enquete-deux-bassins-2026-12-06.md). Fonctionnement du score, formules et historique par version : [`docs/contexte/score-fonctionnement.md`](../contexte/score-fonctionnement.md), **créée par la story 11.0** (lien actif, V0 documentée), puis **mise à jour dans chaque story qui touche la formule, ses entrées ou ses sorties** (11.1, 11.3 et surtout 11.4).
 
 ## Constat
 
@@ -37,15 +37,15 @@ Objectif fixé par Alex : **un score fiable**. Ses mots : « si on voit pas le c
 
 ### 11.0 Doc — référence du score (`docs/score-reference`, repo racine, demandée par Alex le 2026-12-07)
 
-But : qu'Alex voie et suive comment le score est calculé, version après version. **Pas rédigée à ce stade.**
+But : qu'Alex voie et suive comment le score est calculé, version après version. **Rédigée le 2026-12-07** (V0 / backend 1.2.0, revue indépendante faite).
 
-- [ ] Créer `docs/contexte/score-fonctionnement.md` en décrivant l'algorithme **actuel** (backend 1.2.0, V0) avant toute modification.
-- [ ] Liste des données prises en compte : variable Open-Meteo, niveau ou altitude, point de mesure (sommet ou vallée), unité, rôle dans le calcul.
-- [ ] Formules : conditions bloquantes, composantes et pondérations, caps, seuils des verdicts, codes de raison.
-- [ ] Diagrammes Mermaid : pipeline du calcul (entrées → blocages → composantes → caps → verdict) et coupe verticale sommet / couche / vallée.
-- [ ] Exemple de workflow de bout en bout : demande de l'utilisateur dans l'app → `apiFetch` → endpoint `/score` → quota et JWT → cache Redis → Open-Meteo → domaine → réponse → affichage `ScoreCard`, illustré avec les vraies valeurs du **6/12/2026 12 h au Moucherotte** (0 / `none` en V0, attendu `high`).
-- [ ] Historique par version : tableau version backend → changement de formule → effet sur le cas du 6/12 (V0 1.2.0 pour commencer).
-- [ ] Liens depuis `INDEX.md`, `docs/contexte/score.md` et ce plan.
+- [x] Créer `docs/contexte/score-fonctionnement.md` en décrivant l'algorithme **actuel** (backend 1.2.0, V0) avant toute modification.
+- [x] Liste des données prises en compte : variable Open-Meteo, niveau ou altitude, point de mesure (sommet ou vallée), unité, rôle dans le calcul.
+- [x] Formules : conditions bloquantes, composantes et pondérations, caps, seuils des verdicts, codes de raison.
+- [x] Diagrammes Mermaid : pipeline du calcul (entrées → blocages → composantes → caps → verdict) et coupe verticale sommet / couche / vallée.
+- [x] Exemple de workflow de bout en bout : demande de l'utilisateur dans l'app → `apiFetch` → endpoint `/score` → quota et JWT → cache Redis → Open-Meteo → domaine → réponse → affichage `ScoreCard`, illustré avec les vraies valeurs du **6/12/2026 12 h au Moucherotte** (0 / `none` en V0, attendu `high`).
+- [x] Historique par version : tableau version backend → changement de formule → effet sur le cas du 6/12 (V0 1.2.0 pour commencer).
+- [x] Liens depuis `INDEX.md`, `docs/contexte/score.md` et ce plan.
 
 **Critère d'acceptation** : un lecteur non météorologue comprend d'où vient le score du 6/12 au Moucherotte en lisant ce seul fichier, et chaque story 11.1 à 11.4 (et toute story future qui touche la formule) met à jour ce fichier dans sa propre PR : formule, diagrammes, exemple du 6/12 rejoué et nouvelle ligne d'historique. Une story qui change la formule sans le mettre à jour n'est pas terminée.
 
