@@ -22,7 +22,7 @@ App mobile (Expo SDK 57 / React Native 0.86)
 Backend FastAPI (Gunicorn + Uvicorn workers)
   ↓ app/core/dependencies.py : JWT validé localement + quota Redis
   ↓ app/domain/score*.py : algorithme heuristique (fonctions pures)
-  ↓ app/services/weather.py → cache Redis (TTL 10 min) → WeatherProvider
+  ↓ app/services/weather.py → cache Redis (TTL 30 min) → WeatherProvider
   ↓ PostgreSQL 16
 ```
 
@@ -49,7 +49,7 @@ Repo racine = coordination des submodules + docs de planification. Le repo racin
 | Chemin | Rôle |
 |--------|------|
 | `mobile/` (submodule) | App Expo. `src/app/` routes Expo Router (`(tabs)/`, `onboarding`, `paywall`) · `src/components/` · `src/hooks/` (plat, sauf `onboarding/`) · `src/contexts/` (Auth, Subscription, Paywall, Onboarding, Theme, Language…) · `src/services/api/` (clients REST par domaine) · `src/services/fetchService.ts` (`apiFetch<T>()`) · `src/services/mockData/` · `src/locales/` (fr/en) · `src/constants/devConfig.ts` (flags DEBUG, MOCK_API) · `src/__tests__/features/` · `ios/` (natif) |
-| `backend/` (submodule) | API FastAPI. `app/main.py` (enregistrement des routers) · `app/api/v1/endpoints/` (routes minces) · `app/domain/` (règles pures : `score.py`, `score_components.py`, `score_context.py`, `weather_types.py` — dont le protocole `WeatherProvider`) · `app/services/` (quota, rate_limit, weather + providers, subscription, apple_store, user, analytics) · `app/core/` (config, dependencies, security, errors) · `app/models/` · `app/schemas/` · `app/db/` (session, seeds, `peaks_data.json`) · `alembic/` · `tests/` (+ `tests/features/`) · `http/` (fichiers REST Client) · `docs/` |
+| `backend/` (submodule) | API FastAPI. `app/main.py` (enregistrement des routers) · `app/api/v1/endpoints/` (routes minces) · `app/domain/` (règles pures : `score.py`, `score_components.py`, `score_context.py`, `cloud_layer.py`, `valley_profile.py`, `weather_types.py` — dont le protocole `WeatherProvider`) · `app/services/` (quota, rate_limit, weather + providers, subscription, apple_store, user, analytics) · `app/core/` (config, dependencies, security, errors) · `app/models/` · `app/schemas/` · `app/db/` (session, seeds, `peaks_data.json`) · `alembic/` · `tests/` (+ `tests/features/`) · `http/` (fichiers REST Client) · `docs/` |
 | `ops/` (submodule) | Next.js : pages légales CGU/Privacy (conformité App Store). `app/[locale]/` · `src/content/` (contenu légal en objets TS) · `src/components/` · `messages/` (i18n) · `e2e/` (Playwright) |
 | `docs/` (racine) | Docs transverses : `infra-serveur.md` (référence serveur, sans secrets), `environnements.md`, `versions.md`, `sources-et-outils.md`, `analytics-posthog.md`, `story-*` |
 | `_bmad-output/` | Planning : `planning-artifacts/` (prd.md, epics.md), `implementation-artifacts/sprint-status.yaml` |
@@ -102,7 +102,7 @@ Détail : `docs/contexte/commandes.md`. Toujours lancer depuis le sous-projet co
 
 - **Score = serveur uniquement.** Ne pas déplacer la logique d'estimation dans l'app. La formule vit dans `backend/app/domain/`.
 - **Météo via l'interface `WeatherProvider`** (`app/domain/weather_types.py`). Les endpoints n'appellent jamais Open-Meteo directement ; un nouveau provider implémente le protocole.
-- **Deux caches distincts** : cache Redis serveur (météo TTL 10 min, quota freemium) et cache offline mobile (AsyncStorage, TTL 3 h, `mobile/src/hooks/useWeekData.ts`). Ne pas confondre ni fusionner.
+- **Deux caches distincts** : cache Redis serveur (météo TTL 30 min, vallée 30 jours, quota freemium) et cache offline mobile (AsyncStorage, TTL 3 h, `mobile/src/hooks/useWeekData.ts`). Ne pas confondre ni fusionner.
 - **Auth** : JWT Supabase validé localement (`app/core/security.py`, `app/core/dependencies.py`). Ne pas ajouter d'appel Supabase par requête.
 - **Mobile** : réutiliser les contextes existants (`src/contexts/`) et les composants d'état partagés ; pas de nouvelle lib de state global.
 - **Paiement = StoreKit 2** (`react-native-iap` côté app, `app-store-server-library` côté backend). Pas de Stripe, pas de `STRIPE_SECRET_KEY`.

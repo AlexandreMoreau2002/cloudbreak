@@ -180,11 +180,11 @@ development_status:
   # ─────────────────────────────────────────────────────────────
   epic-11: in-progress
   11-0-doc-reference-score: done  # 2026-12-07, repo racine : docs/contexte/score-fonctionnement.md (V0 / backend 1.2.0, cas du 6/12 rejoué)
-  11-1-plus-de-faux-zero: backlog
-  11-2-mobile-contrat-score: backlog
-  11-3-profil-vallee: backlog
-  11-4-emergence-sommet: backlog
-  11-5-banc-recette: backlog
+  11-1-plus-de-faux-zero: done  # backend #64 6ee4eea, mergé sur develop 2026-12-08
+  11-2-mobile-contrat-score: done  # mobile #73 4396184, mergé 2026-12-08 ; heure et zone de vallée non affichées (à trancher)
+  11-3-profil-vallee: done  # backend #65 1be1609, mergé 2026-12-08
+  11-4-emergence-sommet: done  # backend #66 0129b6f, mergé 2026-12-08
+  11-5-banc-recette: review  # backend #68 bcc4d9f, mergé 2026-12-08 ; outillage livré, cas à étiqueter par Alex
   epic-11-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────

@@ -8,6 +8,10 @@ Documents liés : [`score.md`](score.md) (résumé court des règles) · [lexiqu
 
 ---
 
+> **Story 11.4 (branche `feature/11-4-emergence-sommet`, non livrée).** Le score V1 lit la couche de nuages bas **en vallée** et vérifie que le sommet émerge ; les sections 1 à 7 ci-dessous décrivent toujours la V0 en production. Voir [Changements de la story 11.4](#changements-de-la-story-114-non-livrée) (formule, diagrammes Mermaid, cas du 6/12 rejoué : 95 / `high`).
+
+> **Story 11.1 (branche `feature/11-1-plus-de-faux-zero`, non livrée).** Cette page décrit la V0 en production. Les encadrés « 11.1 » signalent ce qui change : plus de sentinelle 5000 (`cloud_base` peut être `null`), plus de valeur par défaut (champ absent = cellule indisponible), codes `none.clear_sky` / `none.overcast_summit`, clés Redis `v2`. Voir [Changements 11.1](#changements-de-la-story-111-non-livrée).
+
 ## 1. En une minute
 
 Cloudbreak veut dire : « depuis ce sommet, à cette heure, verra-t-on une **mer de nuages** ? » Une mer de nuages, c'est une couche de nuages bas qui remplit la vallée, pendant que le sommet reste au soleil au-dessus.
@@ -37,6 +41,8 @@ Vocabulaire minimal (le reste est dans le [lexique](../lexique-technique.md)) :
 ## 2. Données prises en compte (V0)
 
 Tout est demandé **à un seul point : les coordonnées du sommet** (`backend/app/api/v1/endpoints/score.py:185`, `:288`), avec `wind_speed_unit=kmh` et `timezone=Europe/Paris` (`open_meteo.py:92-100`). Open-Meteo répond pour la maille la plus proche et choisit son modèle (« sélection automatique », `best_match`). Au Moucherotte, la maille renvoyée est à 1 862 m, environ 2,8 km au sud-ouest du sommet (audit).
+
+> **11.1 :** plus aucune valeur par défaut. Une variable absente, hors tableau, `null` ou non numérique lève `WeatherDataIncompleteError(champ)` ; `/score` répond 503 `WEATHER_UNAVAILABLE`, `/score/week` marque seulement la cellule `available: false`. La colonne « Défaut si absente » ci-dessous décrit la V0.
 
 Normalisation : `OpenMeteoProvider._weather_from_hourly` (`open_meteo.py:114-154`). La fonction `value()` renvoie la **valeur par défaut** si la variable est absente de la réponse ou si l'heure dépasse la taille du tableau ; si la valeur est présente mais n'est pas un nombre (par exemple `null`), elle lève `ValueError` (`open_meteo.py:118-125`), ce qui donne un 503 `WEATHER_UNAVAILABLE` côté endpoint.
 
@@ -74,6 +80,8 @@ Précisions :
 2. renvoie l'altitude du **premier** niveau qui vérifie à la fois `RH ≥ 88 %` (`CLOUD_RH_THRESHOLD`, ligne 33) **et** `T − Td < 2 °C` (`CLOUD_DEWPOINT_SPREAD_MAX`, ligne 34) ;
 3. si aucun niveau ne convient, renvoie la **sentinelle 5000** (`open_meteo.py:52`).
 
+> **11.1 :** la sentinelle 5000 disparaît. Aucun niveau saturé donne `cloud_base = null` (`int | None`), qui ne veut dire ni ciel clair ni altitude.
+
 Un niveau n'est donc « nuageux » que si l'air y est quasiment saturé. La sentinelle 5000 veut dire « aucune couche saturée trouvée parmi 925, 850, 800 et 700 hPa » ; ce n'est pas une altitude mesurée. Mais la suite du calcul la traite comme une vraie altitude (5 000 m, au-dessus de tous les sommets).
 
 ### 3.2 Les deux conditions bloquantes (« barrières »)
@@ -86,6 +94,8 @@ Dans `calculate_score` (`score.py:90`). Si l'une est vraie, le calcul s'arrête 
 | 2 | `cloud_cover_low < 45.0` | `CLOUD_COVER_LOW_BLOCKING_THRESHOLD`, `score_components.py:15` | `score.py:117` | couche trop fragmentée |
 
 La barrière n°1 est testée avant la n°2. Avec la sentinelle 5000, elle se déclenche toujours (aucun sommet n'atteint 5 000 m).
+
+> **11.1 :** barrière n°1 = `cloud_base is None or cloud_base >= peak_altitude`. Seuls les codes changent (voir 3.6) ; scores et verdicts numériques sont identiques à la V0 (table de non-régression de 672 cas).
 
 ### 3.3 Les cinq composantes (chacune entre 0.0 et 1.0)
 
@@ -129,8 +139,10 @@ Le backend renvoie des **codes** (clés de traduction) et le mobile les traduit 
 
 | Verdict | Condition (dans l'ordre testé) | `context_code` | Paramètres | Texte français affiché |
 |---|---|---|---|---|
-| `none` | `cloud_base ≥ sommet` (`:89`) | `score.context.none.cloud_base_above_summit` | — | « Pas de nuages aujourd'hui : ciel dégagé, profite bien du soleil. » |
+| `none` | `cloud_base ≥ sommet` (`:89`) — V0 ; **11.1 : remplacé par les deux lignes `clear_sky` / `overcast_summit` ci-dessous** | `score.context.none.cloud_base_above_summit` | — | « Pas de nuages aujourd'hui : ciel dégagé, profite bien du soleil. » |
 | `none` | `cloud_cover_low < 45` (`:91`) | `score.context.none.low_cloud_cover` | — | « …ciel trop dégagé pour former une vraie couche nuageuse. » |
+| `none` (11.1) | `cloud_cover_low < 45` (prioritaire, même si `cloud_base` est null) | `score.context.none.clear_sky` | — | « Pas de nuages aujourd'hui : ciel dégagé… » |
+| `none` (11.1) | `cloud_cover_low ≥ 45` et (`cloud_base` null ou ≥ sommet) | `score.context.none.overcast_summit` | — | sommet pris dans la couche ou nuages au-dessus |
 | `high` | `T850 > T925` (toujours vrai pour un `high`) | `score.context.high.stable_window` | `cloud_base_gap_m` | « Conditions favorables : la base nuageuse reste sous le sommet de X m. » |
 | `high` | (inversion absente : inatteignable, `high` l'exige) | `score.context.high.favorable_window` | — | « …la couche est bien placée… » |
 | `medium` | composante la plus faible = inversion et `T850 ≤ T925` | `score.context.medium.no_inversion` | — | « Scénario limite : l'inversion reste trop faible… » |
@@ -157,14 +169,14 @@ Autres champs de présentation (`build_score_presentation`, `score_context.py:25
 
 ```mermaid
 flowchart TD
-    A["Open-Meteo : météo au point du sommet"] --> B["_weather_from_hourly : valeurs par défaut si champ absent"]
+    A["Open-Meteo : météo au point du sommet"] --> B["_weather_from_hourly : champ absent = WeatherDataIncompleteError, cellule indisponible (11.1)"]
     B --> C["Skew-T : cloud_base = 1er niveau parmi 925, 850, 800, 700 hPa avec RH 88 pour cent ou plus et T moins Td sous 2 degrés"]
-    C -->|"aucun niveau"| C2["cloud_base = 5000, sentinelle"]
+    C -->|"aucun niveau"| C2["cloud_base = null (11.1, V0 : 5000)"]
     C -->|"niveau trouvé"| D{"Barrière 1 : cloud_base supérieur ou égal au sommet ?"}
     C2 --> D
-    D -->|"oui"| Z["score 0, verdict none, code cloud_base_above_summit"]
+    D -->|"oui"| Z["score 0, verdict none, code overcast_summit (V0 : cloud_base_above_summit)"]
     D -->|"non"| E{"Barrière 2 : cloud_cover_low inférieur à 45 pour cent ?"}
-    E -->|"oui"| Z2["score 0, verdict none, code low_cloud_cover"]
+    E -->|"oui"| Z2["score 0, verdict none, code clear_sky (V0 : low_cloud_cover)"]
     E -->|"non"| F["5 composantes : base 0.35, humidité 0.20, inversion 0.20, vent 0.15, pression 0.10"]
     F --> G["score brut = somme pondérée, arrondi sur 100"]
     G --> H["4 caps : pas d'inversion 39, base proche 55, couverture sous 55 pour cent 55, vent 20 km/h ou plus 39"]
@@ -312,6 +324,119 @@ Chaque cause du [plan](../fiabilite-meteo/plan.md#causes) correspond à une éta
 
 ---
 
+## Changements de la story 11.1 (non livrée)
+
+**Sorties** (`/score`, `/score/week`) : toute cellule porte `available`.
+
+- Disponible : `available: true`, mêmes champs qu'avant ; `cloud_base`, `conditions.cloud_base_m` et `cloud_layer_viz.cloud_base` peuvent valoir `null`.
+- Indisponible (semaine seulement) : `{"available": false, "score": null, "reason_code": "score.unavailable.weather_incomplete", "missing_field": "<champ>"}`. Aucune ligne `predictions` n'est écrite ; les autres cellules sont calculées normalement.
+- `/score` avec donnée critique manquante : 503 `{"detail": ..., "code": "WEATHER_UNAVAILABLE"}`.
+
+**Pipeline** : Open-Meteo -> `_weather_from_hourly` (sans défaut) -> `cloud_base` Skew-T (`None` si aucun niveau saturé) -> barrières -> composantes -> caps -> verdict. Une cellule incomplète sort du pipeline avant le score.
+
+**Cache** : clés `weather:v2:{lat}:{lng}:{date}:{hour}` et `weather:week:v2:{lat}:{lng}:{start}` (plus aucune entrée 5000 relue). Une cellule indisponible est sérialisée avec `missing_field`.
+
+**Champs critiques** : tout champ utilisé par le calcul. `temperature_2m` n'en fait plus partie (`float | None`, non utilisé ; il redeviendra critique avec la 11.4). Les niveaux 800 et 700 hPa restent stricts (un niveau manquant pourrait masquer une couche saturée). Un horodatage manquant ou `null` rend seulement sa cellule indisponible (`missing_field: "time"`). `/score` repère aussi l'heure par son horodatage (plus par l'index), ce qui corrige les jours de changement d'heure et aligne `/score` sur `/score/week`. PostHog : `score_week_calculated` ajoute `unavailable_count`.
+
+**TTL de la semaine** : 1 800 s si complète, 120 s dès qu'une cellule est indisponible.
+
+**Base de données** : `predictions.cloud_base` devient nullable (migration `f3a4b5c6d7e8`).
+
+**Le cas du 6/12 (Moucherotte, 12 h)** : toujours **0 / `none`**, car la couverture basse vaut 0 % et `cloud_base` n'est toujours pas corrigé ; mais le code devient `score.context.none.clear_sky` et `cloud_base` vaut `null` au lieu de 5000. La vraie correction (profil de vallée, émergence du sommet) vient en 11.3 / 11.4.
+
+Détail et exemples JSON : `backend/docs/story-11-1-plus-de-faux-zero.md`.
+
+---
+
+## Changements de la story 11.3 (non livrée)
+
+Aucun changement de formule, de poids, de seuil ni de plafond : `score*.py` est intouché. La story ne fait que **récupérer les données** que la 11.4 utilisera. Le contrat de réponse est inchangé.
+
+**Données** (fournisseur Open-Meteo) : 8 niveaux de pression (1000, 975, 950, 925, 900, 850, 800, 700 hPa, au lieu de 925 à 700), plus `pressure_msl`, `cloud_cover` et le point de rosée à 2 m. Le point de rosée des niveaux est calculé par Magnus (écart maximal 0,126 °C avec Open-Meteo sur le relevé du 6/12, très en dessous du seuil de 2 °C), ce qui économise 8 variables par point. 31 variables par point (21 avant).
+
+**Niveaux sous le sol** : un niveau dont l'altitude est inférieure à l'altitude de la maille + 50 m est écarté (le modèle l'extrapole). Ce n'est pas une donnée manquante. Une vraie donnée critique absente reste une erreur (`WeatherDataIncompleteError`) ou une cellule indisponible.
+
+**Profil de vallée** : un seul appel Open-Meteo pour une zone de 9 mailles, le sommet et 8 points à 8 km (un tous les 45 degrés, le premier au nord). La vallée est la maille de plus basse altitude (le sommet est candidat), choisie dans le service. Seuls le sommet et la vallée doivent être complets ; une maille de l'anneau incomplète est ignorée. Cache `weather:v2:area:{lat}:{lng}:{date}:{hour}` et `weather:v2:area:week:{lat}:{lng}:{start}` (zone réduite sommet + vallée), TTL 1 800 s, 120 s si une cellule de semaine est indisponible.
+
+**Endpoints non câblés** : `/score`, `/score/week` et les alertes continuent d'appeler le sommet seul. Un appel de zone pèse 27,9 sur le quota Open-Meteo (9 points × 31 variables) contre 3,1 pour le sommet seul, sans effet sur le score avant la 11.4. Le câblage est donc laissé à la 11.4.
+
+**Le cas du 6/12 (Moucherotte, 12 h)** : le score ne change pas (**0 / `none`**, `cloud_base` null, `clear_sky`), la formule ne lisant que le sommet. En revanche la donnée existe désormais : la maille de vallée à 213 m a `cloud_base` = 294 m (1000 hPa saturé ; 975 et 950 hPa saturés aussi), `cloud_cover_low` = 100 %, `pressure_msl` = 1036,8 hPa, alors que le sommet à 1862 m ne garde que les niveaux 800 et 700 hPa (les autres sont sous le sol). La table d'or V0 (687 cas) passe sans modification.
+
+Détail, quota et sources : `backend/docs/story-11-3-profil-vallee.md`.
+
+---
+
+## Changements de la story 11.4 (non livrée)
+
+Changement de formule validé (D1 à D7 du [plan](../fiabilite-meteo/plan.md)) : le score ne lit plus le profil du sommet mais celui de la **vallée**, et un verdict `high` exige que le sommet **émerge** de la couche. Spécification complète : `backend/docs/story-11-4-emergence-sommet.md`.
+
+**Ce qui change** : `/score`, `/score/week` et les alertes favoris lisent la zone (sommet + vallée) ; la couche basse vient de `app/domain/cloud_layer.py` (niveaux saturés `RH >= 88 %` et `T − Td < 2 °C`, 8 niveaux de 1000 à 700 hPa, brouillard au sol si `T − Td < 1`, `RH > 95 %`, vent < 10 km/h) ; la composante « base des nuages » se lit sur le **haut** de la couche ; humidité, vent et `pressure_msl` sont ceux de la vallée ; barrière n°2 (`cloud_cover_low < 45 %`) lue en vallée ; barrière n°1 = pas de couche, couche ouverte vers le haut ou haut ≥ sommet. Poids, seuils et 4 plafonds identiques, avec en plus l'indicateur de vallée `T(850 hPa) − T(2 m vallée)` : > 3 °C renforce l'inversion, ≤ 0 plafonne à 39. Un 5e plafond, ajouté à la revue (D1) : sommet pris dans le nuage (nuages bas du sommet ≥ 30 %) → 39 ; il couvre aussi le sommet isolé qui est sa propre vallée et baigne dans le brouillard. Effet nul sur les 120 heures de recette. Verdict `high` : score ≥ 70, inversion, **le sommet émerge** (haut de couche ≤ sommet − 150 m ET nuages bas du sommet < 30 %), couverture de vallée ≥ 55 %.
+
+### Pipeline V1
+
+```mermaid
+flowchart TD
+    A["Open-Meteo : 1 appel pour la zone, sommet et 8 points à 8 km"] --> B["Service : vallée = maille la plus basse, mémorisée 30 jours, ensuite 2 points seulement"]
+    B --> C["cloud_layer : couche de la vallée sur 8 niveaux, base et haut, ou brouillard au sol, ou aucune"]
+    C --> D{"Barrière 2 : cloud_cover_low de la vallée inférieur à 45 pour cent ?"}
+    D -->|"oui"| Z2["score 0, verdict none, code clear_sky"]
+    D -->|"non"| E{"Barrière 1 : pas de couche, couche ouverte, ou haut de couche supérieur ou égal au sommet ?"}
+    E -->|"oui"| Z["score 0, verdict none, code overcast_summit"]
+    E -->|"non"| F["5 composantes lues en vallée : haut de couche 0.35, humidité 0.20, inversion 0.20, vent 0.15, pression msl 0.10"]
+    F --> G["indicateur de vallée T850 moins T2m : plus de 3 renforce l'inversion, 0 ou moins plafonne à 39"]
+    G --> H["5 caps : pas d'inversion 39, haut de couche proche 55, couverture sous 55 pour cent 55, vent 20 km/h ou plus 39, sommet dans le nuage 39"]
+    H --> I{"Verdict"}
+    I -->|"70 ou plus, inversion, sommet émerge, couverture 55 ou plus"| V1["high : summit_emerges avec layer_top_m et margin_m"]
+    I -->|"40 ou plus"| V2["medium"]
+    I -->|"moins de 40"| V3["low"]
+```
+
+### Coupe verticale V1 le 6/12 à 12 h
+
+```mermaid
+flowchart TB
+    subgraph SOMMET["Sommet : 1901 m, vérifie seulement l'émergence"]
+        S1["Nuages bas du sommet : 0 pour cent, inférieur à 30 : le sommet est dégagé"]
+    end
+    subgraph VALLEE["Vallée : maille de 213 m, source de la couche"]
+        V1["Au-dessus de 925 m : niveau 925 hPa non saturé, haut de couche"]
+        V2["Couche saturée : 1000, 975 et 950 hPa, base 294 m, couverture basse 100 pour cent"]
+        V3["Sol de la vallée : 213 m"]
+        V1 --> V2 --> V3
+    end
+    SOMMET -- "marge d'émergence : 1901 moins 925 = 976 m, au moins 150 m exigés" --> VALLEE
+```
+
+### Exemple chiffré du 6/12 à 12 h, rejoué en V1
+
+Vallée à 213 m : HR 89 %, vent 2,1 km/h, `pressure_msl` 1036,8 hPa, nuages bas 100 % (sommet 0 %). Niveaux saturés 1000, 975 et 950 hPa (294 à 708 m) ; 925 hPa (925 m) ne l'est plus : base 294 m, **haut de couche 925 m**. Composantes : base 1,0 ; humidité 0,829 ; vent 1,0 ; inversion 0,925 (delta 4,4 °C) ; pression 1,0. Score brut 0,35 + 0,166 + 0,15 + 0,185 + 0,10 = 0,951. Indicateur de vallée : T850 5,1 − T2m 4,8 = 0,3 °C (ni renfort ni plafond). Le sommet émerge (925 ≤ 1901 − 150, marge 976 m). Résultat : **95 / `high`**, code `score.context.high.summit_emerges` avec `layer_top_m` 925 et `margin_m` 976. En V0 : 0 / `none`.
+
+### Recette sur relevés réels (Moucherotte, sommet 1901 m)
+
+| Cas | Score | Verdict | Code | Haut de couche | Marge |
+|-----|-------|---------|------|----------------|-------|
+| 6/12 9 h | 95 | high | `high.summit_emerges` | 925 m | 976 m |
+| **6/12 12 h** | **95** | **high** | `high.summit_emerges` | 925 m | 976 m |
+| 6/12 15 h | 92 | high | `high.summit_emerges` | 919 m | 982 m |
+| 26/11 9 h et 12 h | 0 | none | `none.overcast_summit` (couche ouverte) | — | — |
+| 29/11 12 h | 0 | none | `none.clear_sky` | — | — |
+| 28/11 9 h | 39 | low | `low.no_inversion` (D7 bloque un faux `high` à environ 82) | 839 m | — |
+| 28/11 12 h | 0 | none | `none.clear_sky` | — | — |
+| 05/12 12 h | 0 | none | `none.overcast_summit` | — | — |
+| 05/12 20 h | 92 | high | `high.summit_emerges` | 901 m | 1000 m |
+
+Écart connu : le 05/12 à 12 h, le plan attendait « brouillard au sol, au plus `medium` ». Les relevés ne remplissent pas la règle du brouillard (nuages bas de vallée 61 %, aucun niveau saturé, `T − Td` = 2,29 °C, HR 85 %) ; la formule rend `none.overcast_summit` sans seuil inventé. Le brouillard est couvert par des tests synthétiques.
+
+**Contrat de réponse** (cassé sans compatibilité, D2) : codes `high.summit_emerges` et `medium.ground_fog` ajoutés ; `high.stable_window` et `high.favorable_window` retirés ; `conditions` gagne `layer_top_m` et `valley_inversion_c` ; `cloud_base_gap_m` se mesure au haut de couche. `cloud_layer_viz` est rempli depuis la vallée ; `predictions.cloud_base` garde la **base** de la couche de vallée (peut être `null`), sans migration.
+
+**Quota Open-Meteo** (31 variables par point) : premier appel ou vallée inconnue = 9 points, poids ≈ 27,9 ; vallée mémorisée (30 jours) = 2 points, ≈ 6,2 ; vallée = sommet = 1 point, ≈ 3,1. Cache `weather:v2:valley:{lat}:{lng}`.
+
+**Table d'or V0** : 0 cas sur 687 modifié, rejouée par la composition `_score_from_layer` ; les changements délibérés sont couverts par `TestCalculateScoreV1` et la recette.
+
+**Reste ouvert** : mobile (story 11.2 : nouveaux codes, affichage), validation sur davantage de jours, brouillard jamais `high`, divergence du 05/12 à 12 h.
+
+---
+
 ## Historique par version
 
 Règle : **chaque story 11.1 à 11.4 ajoute sa ligne** (et toute story future qui change la formule, ses entrées ou ses sorties), avec le changement de formule et l'effet rejoué sur le 6/12/2026 à 12 h au Moucherotte.
@@ -319,7 +444,10 @@ Règle : **chaque story 11.1 à 11.4 ajoute sa ligne** (et toute story future qu
 | Version backend | Date | Changement de formule | Effet sur le cas du 6/12 (12 h, Moucherotte) |
 |---|---|---|---|
 | V0 / 1.2.0 (en production) | 2026-12-06 (état documenté le 2026-12-07) | Référence : un seul point au sommet, `cloud_base` par Skew-T sur 925/850/800/700 hPa avec sentinelle 5000, deux barrières (base ≥ sommet, couverture basse < 45 %), 5 composantes, 4 plafonds. | **0 / `none`**, `cloud_base` 5000, barrière n°1 ; soleil affiché. Attendu : `high`, environ 95. |
-| 1.3.0 (Epic 11, à venir) | prévue, non livrée | Prévue : stories 11.1 (plus de faux zéro), 11.3 (profil de vallée), 11.4 (émergence du sommet), contrat de réponse changé sans compatibilité (D2), livrées avec le mobile 11.2. Ligne à remplir et à rejouer story par story. | Cible : `high`, couche à environ 708-925 m, sommet qui émerge d'environ 1 000 m. À rejouer et à renseigner dans chaque PR. |
+| 1.3.0 — 11.1 (non livrée) | branche `feature/11-1-plus-de-faux-zero` | Plus de sentinelle 5000 (`cloud_base` nullable), plus de valeur par défaut (cellule indisponible / 503), codes `none.clear_sky` et `none.overcast_summit`, clés Redis `v2`, `predictions.cloud_base` nullable. Poids, seuils, plafonds inchangés. | Toujours **0 / `none`**, mais `cloud_base` null et code `clear_sky`. Correction réelle en 11.3 / 11.4. |
+| 1.3.0 — 11.3 (non livrée) | branche `feature/11-3-profil-vallee` | Aucun changement de formule. Données : 8 niveaux, `pressure_msl`, `cloud_cover`, niveaux sous le sol écartés, appel de zone (sommet + 8 points à 8 km), vallée = maille la plus basse, cache `weather:v2:area:*`. Endpoints non câblés. | Toujours **0 / `none`** au sommet ; la vallée (213 m) porte `cloud_base` 294 m et `cloud_cover_low` 100 %, prêts pour la 11.4. Table d'or V0 inchangée. |
+| 1.3.0 — 11.4 (non livrée) | branche `feature/11-4-emergence-sommet` | Formule V1 : couche lue en vallée (8 niveaux, haut de couche, brouillard au sol), émergence du sommet (haut ≤ sommet − 150 m et nuages bas du sommet < 30 %), humidité / vent / `pressure_msl` en vallée, indicateur d'inversion de vallée T850 − T2m (> 3 renforce, ≤ 0 plafonne à 39). Zone câblée sur `/score`, `/score/week` et les alertes ; vallée mémorisée 30 jours (appels à 2 points). Contrat cassé (D2) : `high.summit_emerges`, `medium.ground_fog`. Poids et seuils inchangés ; 5e plafond « sommet dans le nuage » (39). | **95 / `high`**, haut de couche 925 m, marge d'émergence 976 m. Recette : 9 h 95, 15 h 92, 26/11 et 05/12 12 h `none.overcast_summit`, 28/11 9 h `low` (faux positif bloqué par D7). |
+| 1.3.0 (Epic 11, suite) | prévue, non livrée | Mobile 11.2 (nouveaux codes, affichage) livré avec la 11.4 ; validation sur davantage de jours. | À rejouer et à renseigner dans chaque PR. |
 
 ---
 
@@ -327,7 +455,7 @@ Règle : **chaque story 11.1 à 11.4 ajoute sa ligne** (et toute story future qu
 
 Le code fait foi. Écarts constatés :
 
-1. **Durée de vie du cache météo.** `CLAUDE.md` (racine) annonce « cache Redis (TTL 10 min) » (schéma d'architecture et règle « Deux caches distincts »). Le code est à **1 800 s = 30 min** (`backend/app/services/weather.py:23`) ; `backend/docs/score-algorithm.md` dit déjà 30 min. À corriger dans `CLAUDE.md` à l'occasion d'une prochaine passe.
+1. **Durée de vie du cache météo.** `CLAUDE.md` (racine) annonce « cache Redis (TTL 10 min) » (schéma d'architecture et règle « Deux caches distincts »). Le code est à **1 800 s = 30 min** (`backend/app/services/weather.py:23`) ; `backend/docs/score-algorithm.md` dit déjà 30 min. Corrigé dans `CLAUDE.md` lors de la story 11.4.
 2. **Référence `score.py:185` du plan (cause 1).** Le fichier du domaine `backend/app/domain/score.py` fait 165 lignes. La ligne 185 qui fixe le point de mesure est dans **`backend/app/api/v1/endpoints/score.py`** (appel à `weather_service.get_forecast`), et `:288` pour `/score/week`.
 3. **Docstring de `score.py` : « 4 composantes ».** Les lignes 11 et 98 parlent de 4 composantes, alors que le code en calcule et en pondère **5** (base, humidité, vent, inversion, pression). `docs/contexte/score.md` est juste (5).
 4. **Docstring de `open_meteo.py:11` et `score.py:5-6`.** Elles décrivent 5000 comme « ciel clair » et la barrière n°1 comme « nuages au niveau ou au-dessus du sommet ». En code, 5000 veut seulement dire « aucune détection » : le détecteur ne distingue pas un ciel clair, une couche réellement haute et un profil enterré. C'est la cause 4 du plan.
@@ -340,3 +468,28 @@ Le code fait foi. Écarts constatés :
 - Le rejeu utilise le relevé de 12 h 41 (nouvel appel après l'incident), pas la réponse brute reçue par la production à 11 h 53, qui reste inconnue (audit). Les neuf scores de production et du rejeu concordent.
 - La « vraie » couche du 6/12 (environ 707-925 m selon l'audit, ou 294 m pour le premier niveau saturé) est une estimation du modèle, cohérente avec la webcam du Vertige des Cimes mais pas mesurée au point du sommet.
 - Le comportement exact de `best_match` d'Open-Meteo (quel modèle sert chaque maille) n'est pas documenté dans le repo ; l'audit montre que Météo-France AROME et la sélection automatique peuvent différer.
+
+## Changements de la story 11.5 (non livrée)
+
+Aucun changement de formule : la 11.5 ajoute le **banc de recette** (`backend/scripts/replay_score.py`, détail dans `backend/docs/story-11-5-banc-recette.md`). Il rejoue des relevés Open-Meteo enregistrés heure par heure, sans réseau, par la chaîne de l'API (provider, choix de vallée, `calculate_score`), et compare trois méthodes : la V0 (copie figée dans `scripts/replay/v0.py`), la V1 et un repère simple « nuages bas de la vallée >= 55 % ET nuages bas du sommet < 30 % ».
+
+```mermaid
+flowchart LR
+    R["Relevé Open-Meteo enregistré : sommet + 8 points"] --> P["OpenMeteoProvider + choix de la vallée"]
+    R --> S["Point du sommet seul"]
+    P --> V1["V1 : calculate_score"]
+    P --> REF["Repère : vallée >= 55 pour cent et sommet < 30 pour cent"]
+    S --> V0["V0 figée"]
+    V0 --> M["Alerte = verdict high (réglable)"]
+    V1 --> M
+    REF --> M
+    C["Cas observés étiquetés par Alex"] --> M
+    M --> O["Mers ratées, fausses alertes, incertains, effectifs par bassin et horizon"]
+```
+
+**Résultats sur le Moucherotte (14 jours, 70 heures, `best_match`)** : V0 0 alerte, V1 6 alertes (5/12 18 h, 6/12 à 6, 9, 12, 15, 18 h), repère 11 alertes. Sans étiquettes, ce sont des accords entre méthodes, pas des taux de justesse.
+
+**`meteofrance_seamless` (D6)** : le modèle renvoie `null` pour tout le niveau 975 hPa. Avec le provider actuel, les 70 heures seraient indisponibles ; sans ce niveau, 70/70 heures, 4 alertes, écart moyen de 6,9 points avec `best_match`. La production reste sur `best_match`.
+
+**À faire par Alex** : étiqueter les cas (`scripts/replay/cases.json`), fixer le taux de mers ratées acceptable.
+
