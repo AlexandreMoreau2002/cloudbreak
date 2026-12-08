@@ -22,6 +22,13 @@ Le score rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours)
 
 **État au 2026-12-08 : tout est en PR, rien n'est mergé.** Merge groupé avec la MEP, quand le mobile sera publiable : backend [#64](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/64) (11.1) → [#65](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/65) (11.3) → [#66](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/66) (11.4) → [#68](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/68) (11.5), empilées, à squasher dans cet ordre ; [#67](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/67) (quota rendu sur 503/404) vers `develop` ; mobile [#73](https://github.com/AlexandreMoreau2002/cloudbreak-mobile/pull/73) (11.2). Docs du score V1 (`docs/contexte/score*.md`, `CLAUDE.md`) prêtes en local, à committer avec le merge.
 
+Revue et audit sécurité de l'Epic (2026-12-08) : course du quota de #67 corrigée (un 503 provoqué rendait un sommet déjà servi, donc des checks illimités ; commit local, à pousser). Restes à trancher avant le merge :
+- textes `low` : tous commencent par « Pas de nuages aujourd'hui », faux en V1 ; retirer `low.sunny_clear` ?
+- texte de `none.overcast_summit` quand aucun niveau n'est saturé (cas du 5/12 12 h, cf. 11.5) ;
+- 11.2 : heure et zone de vallée renvoyées par l'API mais pas affichées (à tracer en story ou à abandonner) ;
+- `/score` et `/score/week` sans fenêtre de dates ni rate limit (antérieur à l'Epic) ; semaine entièrement indisponible = check consommé sans remboursement ;
+- `inversion_delta_c` envoyé à 0.0 quand absent (`score.py`) ; vallée mémorisée 30 j jamais revalidée ; `.dockerignore` à vérifier (fixtures de 0,5 Mo dans l'image).
+
 À fournir par Alex pour la 11.5 : étiqueter `backend/scripts/replay/cases.json` (webcams), lancer les captures des autres sommets, fixer le taux de mers ratées acceptable, trancher D6 (`meteofrance_seamless` n'a pas le niveau 975 hPa).
 
 ## 1. Suivi après publication de la 1.0.2
