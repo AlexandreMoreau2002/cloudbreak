@@ -15,10 +15,14 @@
 Le score rate les vraies mers de nuages (0/100 sur les 8 observées en 30 jours) et favorise les sommets pris dans le nuage. Plan complet et stories 11.1 à 11.5 : [`docs/fiabilite-meteo/plan.md`](docs/fiabilite-meteo/plan.md). Plan figé, décisions D1 à D7 tranchées le 2026-12-07 : le score est soit la chance d'être au-dessus d'une couche qui couvre la vallée, soit 0 quand on voit le ciel ; pas de verdict « incertain » ; aucune compat avec les apps publiées ; formule en vallée (D5) autorisée. Fonctionnement et historique du score : [`docs/contexte/score-fonctionnement.md`](docs/contexte/score-fonctionnement.md) (V0 documentée en 11.0), à mettre à jour dans chaque story qui touche la formule (11.4 surtout).
 
 1. 11.1 backend : plus de valeurs par défaut ni de sentinelle 5000, codes `none.clear_sky` / `none.overcast_summit`, cellule « indisponible » (technique, jamais un faux 0) si une donnée critique manque.
-2. 11.2 mobile : nouveau contrat sans compat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible (livré avec le backend 1.3.0).
+2. 11.2 mobile : nouveau contrat sans compat, soleil seulement sur `none.clear_sky`, cellule indisponible affichée en « — » discret sans aucun message (`cloud_base: null` = ciel dégagé, affiché normalement) (livré avec le backend 1.3.0).
 3. 11.3 backend : profil de vallée (anneau de 8 points, niveaux bas).
 4. 11.4 backend : émergence du sommet, formule en vallée et règle brouillard.
 5. 11.5 : banc de recette sur cas observés avant toute campagne d'influence.
+
+**État au 2026-12-08 : tout est en PR, rien n'est mergé.** Merge groupé avec la MEP, quand le mobile sera publiable : backend [#64](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/64) (11.1) → [#65](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/65) (11.3) → [#66](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/66) (11.4) → [#68](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/68) (11.5), empilées, à squasher dans cet ordre ; [#67](https://github.com/AlexandreMoreau2002/cloudbreak-backend/pull/67) (quota rendu sur 503/404) vers `develop` ; mobile [#73](https://github.com/AlexandreMoreau2002/cloudbreak-mobile/pull/73) (11.2). Docs du score V1 (`docs/contexte/score*.md`, `CLAUDE.md`) prêtes en local, à committer avec le merge.
+
+À fournir par Alex pour la 11.5 : étiqueter `backend/scripts/replay/cases.json` (webcams), lancer les captures des autres sommets, fixer le taux de mers ratées acceptable, trancher D6 (`meteofrance_seamless` n'a pas le niveau 975 hPa).
 
 ## 1. Suivi après publication de la 1.0.2
 

@@ -62,7 +62,7 @@ But : qu'Alex voie et suive comment le score est calculé, version après versio
 ### 11.2 Mobile — afficher le nouveau contrat (`feature/11-2-contrat-score`)
 
 - [ ] Types alignés sur le nouveau contrat (`cloud_base` nullable, cellule indisponible) ; suppression des valeurs par défaut de `normalizeScoreResponse` ; mocks et analytics à jour.
-- [ ] Cellule indisponible : `ErrorState` sans pourcentage ni soleil, jamais « Pas de nuages ». Clés i18n fr/en.
+- [ ] Cellule indisponible (trou Open-Meteo, rare et passager) : **aucun message « donnée indisponible »** (décision d'Alex, 2026-12-07). Un simple « — » discret dans la grille, sans texte, sans pourcentage ni soleil, jamais « Pas de nuages » ; heure ignorée par le meilleur créneau ; nouvel appel silencieux au prochain chargement. `cloud_base: null` n'est **pas** indisponible : c'est un ciel dégagé (`none.clear_sky`, score 0), affiché normalement. Clés i18n fr/en des nouveaux codes.
 - [ ] `isSunny` basé sur le code `none.clear_sky` uniquement (plus de soleil sur une couche au-dessus du sommet ni sur une donnée absente).
 - [ ] Afficher l'heure de la prévision et la zone concernée ; bump de la version du cache offline (`CACHE_VERSION`).
 - [ ] Validation : `npm test` + `tsc` + `npm run validate`. Release mobile gérée par Alex, en même temps que le backend 1.3.0.
