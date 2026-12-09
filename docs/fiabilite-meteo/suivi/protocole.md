@@ -19,6 +19,17 @@ Le banc et ses règles sont décrits dans `backend/docs/story-12-0-banc-verite.m
 
 La capture du matin est la seule étape qu'on ne peut pas rattraper. Une prévision ne se rejoue pas après coup : un jour sans capture est perdu pour J+1 et J+2.
 
+**Planification**, validée par Alex le 2026-12-09 : deux tâches planifiées locales de l'app Claude, sur le Mac d'Alex.
+
+| Tâche | Quand | Rôle |
+|---|---|---|
+| `cloudbreak-capture-matin` | chaque jour vers 7 h | étape 1 seule |
+| `cloudbreak-passage-verification` | lundi et jeudi à 13 h | étapes 1 à 7 |
+
+Le Mac doit être allumé et l'app ouverte à ces heures. Une tâche manquée part au lancement suivant de l'app : une capture faite après 7 h reste valable pour la journée, mais pas le lendemain.
+
+**Autorisation permanente**, donnée par Alex le 2026-12-09 : pour ce protocole seulement, télécharger les images webcam Skaping des bassins qui ont une `webcam_url`, en plus des appels de `capture_forecast.py` et de `fetch_truth.py`. Tout autre téléchargement demande son accord.
+
 ## Passage complet
 
 Toutes les commandes se lancent depuis `backend/`, avec `source .venv/bin/activate && export PYTHONPATH=.:scripts` dans la même commande. Sous zsh, une liste de sommets rangée dans une variable n'est pas découpée en mots : écrire les slugs en toutes lettres.
