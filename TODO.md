@@ -16,11 +16,8 @@
 
 **La MEP attend l'Epic 12** (étude et découpage : [`docs/fiabilite-meteo/etude-epic-12/synthese.md`](docs/fiabilite-meteo/etude-epic-12/synthese.md)). Porte de MEP : au moins 75 % des mers détectées et 85 % d'annonces justes, par horizon (J0, J+1, J+2), sur le jeu de test et le direct seulement. **Ne soumettre aucun build mobile tiré de `develop`** avant la fin de l'Epic 12 (12.6 change encore le contrat).
 
-1. 12.0 banc de vérité : mergé (backend #69 `074ee54`, 2026-12-09). Reste à lancer :
-   - télécharger les observations (METAR, Météo-France, MeteoSwiss) et capturer les 5 sommets (accord d'Alex pour les téléchargements), calibrer avec `truth-check`, premiers chiffres sur `reglage` et `validation` ;
-   - capturer la prévision du jour chaque matin (`capture_forecast.py`) : seul le direct juge J+1 et J+2 ;
-   - protocole et skill de vérification bi-hebdomadaire (planification lundi et jeudi à valider par Alex).
-2. 12.1 à 12.5 : formule (feu vert d'Alex avant chaque changement), 12.6 affichage selon l'horizon (contrat), 12.7 recette puis MEP backend et mobile ensemble.
+1. 12.0 banc de vérité : mergé (backend #69 `074ee54`). Captures réglage, validation et test faites, calibrage accepté (90 % d'accord avec la webcam). Premiers chiffres de V1 : réglage 26 % détectées / 81 % justes, validation 32 % / 75 % (doc 12.0, branche backend `docs/12-0-premiers-chiffres`, à pousser). Capture du matin et vérification lundi/jeudi planifiées (Mac allumé, app ouverte).
+2. 12.1 à 12.6 en cours en parallèle (2026-12-09), une session et un clone du backend par story dans `.parallel/12-N/` (règles : `.parallel/REGLES-COMMUNES.md`). Ensuite : combiner les branches, mesurer l'ensemble, puis 12.7 recette et MEP backend et mobile ensemble.
 
 Restes de l'Epic 11 à trancher avant la MEP :
 - textes `low` : tous commencent par « Pas de nuages aujourd'hui », faux en V1 ; retirer `low.sunny_clear` ?
