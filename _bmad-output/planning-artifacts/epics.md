@@ -222,6 +222,10 @@ Les nouveaux utilisateurs complètent le parcours d'onboarding narratif (storyte
 L'utilisateur reçoit un score fiable : soit la chance d'être au-dessus d'une couche basse qui couvre la vallée, soit 0 quand on voit le ciel, et jamais un faux « Pas de nuages » faute de données. Priorité n°1 depuis le 2026-12-07. Plan figé et décisions D1 à D7 : `docs/fiabilite-meteo/plan.md`.
 **FRs couverts :** FR1, FR2, FR3 (fiabilité du verdict, du score et des variables affichées ; sans nouvelle FR)
 
+### Epic 12: Score fiable
+Le score est mesuré automatiquement contre des observations réelles (stations, webcams) et corrigé jusqu'à atteindre la porte de MEP : 75 % des mers détectées et 85 % d'annonces justes, de J0 à J+2, avec un avertissement au-delà. Condition de la prochaine MEP. Étude et découpage : `docs/fiabilite-meteo/etude-epic-12/synthese.md`.
+**FRs couverts :** FR1, FR2, FR3 (sans nouvelle FR)
+
 ### Epic 10: Ops console
 L'administrateur (Alex) est alerté en moins de 2 minutes quand un service, un cron ou le serveur tombe, voit en un écran la version déployée et les KPIs clés (utilisateurs, abonnements, checks/jour) sur dev et prod, puis (v1) peut offrir Premium par email avec journal d'audit. Remplace la story 1.6 et absorbe la 1.5.
 **FRs couverts :** FR35, FR36, FR37 (NFR7)
@@ -1286,10 +1290,29 @@ Le score V0 (backend 1.2.0) rate les vraies mers de nuages (0/100 sur les 8 obse
 | Story | Zone | Résultat attendu | Statut |
 |---|---|---|---|
 | 11.0 Doc — référence du score | racine | `docs/contexte/score-fonctionnement.md` décrit la V0 (données, formules, diagrammes, cas du 6/12, historique) | done (2026-12-07) |
-| 11.1 Plus de faux zéro | backend | plus de sentinelle 5000 ni de valeurs par défaut ; `none.clear_sky` / `none.overcast_summit` ; cellule indisponible | backlog |
-| 11.2 Contrat du score | mobile | nouveau contrat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible | backlog |
-| 11.3 Profil de vallée | backend | anneau de 8 points à 8 km, niveaux 1000 à 700 hPa, maille la plus basse = vallée | backlog |
-| 11.4 Émergence du sommet | backend | haut de couche ≤ sommet − 150 m, formule en vallée, inversion vallée, règle brouillard | backlog |
-| 11.5 Banc de recette | backend | rejeu V0/V1 sur 10 à 20 cas observés, `best_match` contre `meteofrance_seamless` | backlog |
+| 11.1 Plus de faux zéro | backend | plus de sentinelle 5000 ni de valeurs par défaut ; `none.clear_sky` / `none.overcast_summit` ; cellule indisponible | done (#64, 2026-12-08) |
+| 11.2 Contrat du score | mobile | nouveau contrat, soleil seulement sur `none.clear_sky`, erreur d'affichage pour une cellule indisponible | done (#73, 2026-12-08) |
+| 11.3 Profil de vallée | backend | anneau de 8 points à 8 km, niveaux 1000 à 700 hPa, maille la plus basse = vallée | done (#65, 2026-12-08) |
+| 11.4 Émergence du sommet | backend | haut de couche ≤ sommet − 150 m, formule en vallée, inversion vallée, règle brouillard | done (#66, 2026-12-08) |
+| 11.5 Banc de recette | backend | rejeu V0/V1 sur 10 à 20 cas observés, `best_match` contre `meteofrance_seamless` | review (#68, outillage livré) |
 
 ✅ **Epic 11 — 6 stories (11.0 à 11.5)**
+
+## Epic 12: Score fiable
+
+Suite de l'Epic 11 : la nouvelle formule est sur `develop`, mais sa fiabilité n'est pas encore mesurée sur assez de cas (V1 détecte 32 mers sur 82, soit 39 %, avec 86 % d'annonces justes). **L'étude, les chiffres et le découpage font foi dans `docs/fiabilite-meteo/etude-epic-12/synthese.md`** ; cette section n'en est que le sommaire.
+
+**Porte de MEP :** au moins 75 % des mers détectées et 85 % d'annonces justes, par horizon, mesurés sur le jeu de test (janvier à mars 2026, verrouillé) et sur les prévisions capturées en direct ; J+1 et J+2 ne se jugent que sur le direct. Si la porte n'est pas atteinte, pas de MEP. **Contraintes :** toute story qui touche la formule demande le feu vert d'Alex et met à jour `docs/contexte/score-fonctionnement.md` ; aucun build mobile tiré de `develop` avant la fin de l'Epic (12.6 change encore le contrat).
+
+| Story | Zone | Résultat attendu | Statut |
+|---|---|---|---|
+| 12.0 Banc de vérité | backend | METAR, Météo-France horaire et MeteoSwiss téléchargés, cas étiquetés automatiquement (la webcam prime), métriques par bassin et par horizon, jeux réglage / validation / test / direct, capture quotidienne de la prévision | review (#69, 2026-12-09 ; données à télécharger, protocole à écrire) |
+| 12.1 Vallée multi-mailles | backend | au moins deux mailles basses couvertes | backlog |
+| 12.2 Sommet à sa vraie altitude | backend | profil d'humidité interpolé, niveau 875 hPa, haut de couche interpolé | backlog |
+| 12.3 Plafond D7 revu | backend | inversion jugée au sommet de la couche, plus T850 − T2m | backlog |
+| 12.4 Second modèle | backend | ICON-CH2 et consensus entre modèles ; quota Open-Meteo mesuré | backlog |
+| 12.5 Observation du jour | backend | METAR ou station d'altitude pour J0 ; source de production à valider | backlog |
+| 12.6 Affichage selon l'horizon | backend + mobile | score complet de J0 à J+2, tendance au-delà | backlog |
+| 12.7 Recette et MEP | tous | mesure sur le jeu de test et le direct, puis MEP backend et release mobile ensemble | backlog |
+
+✅ **Epic 12 — 8 stories (12.0 à 12.7)**

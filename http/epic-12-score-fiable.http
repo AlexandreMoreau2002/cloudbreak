@@ -1,0 +1,76 @@
+###
+# Cloudbreak — Epic 12a : scores de l'API sur les sommets du banc de vérité
+#
+# L'Epic 12a n'ajoute aucun endpoint : le banc tourne en ligne de commande
+# (backend/scripts/replay_score.py truth). Ce fichier sert à comparer ce que l'API annonce
+# aujourd'hui avec la vérité du lendemain (mer sûre ⇒ l'app aurait dû annoncer « high »).
+#
+# Sélectionner l'environnement REST Client après avoir défini les JWT de test dans
+# .vscode/settings.json. Aucun token réel ne doit être écrit ici. Compte premium conseillé :
+# un compte gratuit n'a qu'un check par jour.
+
+@baseUrl = http://localhost:8000/api/v1
+# @baseUrl = https://dev-api.cloudbreak-app.com/api/v1
+@day = 2026-12-09
+
+# Les cinq bassins du banc
+@moucherotte = c3af335e-47a4-57ff-8790-869bffc775b6
+@revard = 15fcd9e9-26b2-5464-975a-dd3a6dab5dae
+@cretChatillon = 6c9aa8aa-8332-53d3-be64-eb254b44f9a8
+@laDole = 7fb8129e-ace0-5a07-8691-9e2009867124
+@puyDeDome = 42cd96c1-c2c0-5cd0-8534-3931e696790b
+
+# Bassins candidats (inventaire du premier passage)
+@grandBallon = 175ea4e7-c1d4-5e5c-ba48-6a65eebf1ef2
+@ventoux = 0728f7c7-a0c9-5fb0-b87d-d9edc8696840
+
+### 1 — Grenoble / Moucherotte, 9 h
+GET {{baseUrl}}/score?peak_id={{moucherotte}}&date={{day}}&hour=9
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 2 — Grenoble / Moucherotte, 12 h
+GET {{baseUrl}}/score?peak_id={{moucherotte}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 3 — Grenoble / Moucherotte, 15 h
+GET {{baseUrl}}/score?peak_id={{moucherotte}}&date={{day}}&hour=15
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 4 — Chambéry / Revard, 12 h
+GET {{baseUrl}}/score?peak_id={{revard}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 5 — Annecy / Crêt de Châtillon, 12 h
+GET {{baseUrl}}/score?peak_id={{cretChatillon}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 6 — Genève / La Dôle, 12 h
+GET {{baseUrl}}/score?peak_id={{laDole}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 7 — Clermont / Puy de Dôme, 12 h
+GET {{baseUrl}}/score?peak_id={{puyDeDome}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 8 — Semaine Moucherotte (J0 à J+6 : seuls J0 à J+2 sont mesurés par le banc)
+GET {{baseUrl}}/score/week?peak_id={{moucherotte}}&start_date={{day}}
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 9 — Semaine La Dôle
+GET {{baseUrl}}/score/week?peak_id={{laDole}}&start_date={{day}}
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 10 — Candidat : Grand Ballon, 12 h
+GET {{baseUrl}}/score?peak_id={{grandBallon}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 11 — Candidat : Mont Ventoux, 12 h
+GET {{baseUrl}}/score?peak_id={{ventoux}}&date={{day}}&hour=12
+Authorization: Bearer {{premiumEmail-jwt}}
+
+### 12 — Sans Authorization → 403
+GET {{baseUrl}}/score?peak_id={{moucherotte}}&date={{day}}&hour=12
+
+### 13 — Heure invalide → 422
+GET {{baseUrl}}/score?peak_id={{moucherotte}}&date={{day}}&hour=24
+Authorization: Bearer {{premiumEmail-jwt}}

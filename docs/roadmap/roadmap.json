@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08",
-  "resume": "Priorité n°1 : fiabiliser le score. La nouvelle prédiction (vallée mesurée, sommet au-dessus de la couche, plus de faux « Pas de nuages ») est prête sur develop ; elle part en prod avec la prochaine version de l’app.",
+  "updated": "2026-12-09",
+  "resume": "Priorité n°1 : fiabiliser le score. La nouvelle prédiction (vallée mesurée, sommet au-dessus de la couche, plus de faux « Pas de nuages ») est sur develop, et le banc qui la compare aux observations réelles aussi. La mise en prod attend les corrections de l’Epic 12 et une mesure qui atteint le seuil fixé.",
   "envs": [
     {
       "nom": "Production",
@@ -16,13 +16,13 @@
       "note": "Mergé, pas encore livré",
       "items": [
         { "svc": "mobile", "version": "1.0.2 + score fiable", "etat": "dev", "detail": "nouvel affichage du score (Epic 11), pas encore publié" },
-        { "svc": "backend", "version": "1.2.0 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epic 11) ; incompatible avec l’app 1.0.2" },
+        { "svc": "backend", "version": "1.2.0 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epic 11) et banc de vérité (12.0) ; incompatible avec l’app 1.0.2" },
         { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.2.2, console branchée sur les sources de prod" }
       ]
     }
   ],
   "attention": [
-    { "niveau": "todo", "texte": "Score : nouvelle prédiction prête sur develop, pas en prod. Avant la MEP : revoir les textes « Pas de nuages », puis livrer backend et app ensemble. Étiqueter des cas webcam pour mesurer les mers ratées." },
+    { "niveau": "todo", "texte": "Score : pas de mise en prod avant la fin de l’Epic 12 (seuil : 75 % des mers détectées, 85 % d’annonces justes, jusqu’à J+2). Aucun build mobile tiré de develop d’ici là. Revoir aussi les textes « Pas de nuages »." },
     { "niveau": "todo", "texte": "PostHog : dashboard en place ; compléter les parcours mesurés et séparer les données de test. Réception Sentry à vérifier." }
   ],
   "versions": [
@@ -73,13 +73,15 @@
       "id": "Score fiable",
       "titre": "Fiabiliser la prédiction",
       "etat": "prochaine",
-      "ou": "Backend 1.3.0 + app mobile, livrés ensemble",
+      "ou": "Backend 1.3.0 + app mobile, livrés ensemble après l’Epic 12",
       "features": [
         { "t": "Plus de faux « Pas de nuages »", "d": "Une donnée manquante s’affiche comme indisponible, jamais comme un ciel dégagé", "svc": ["backend", "mobile"], "etat": "develop" },
         { "t": "Soleil seulement quand on voit le ciel", "d": "Nouvel affichage du score dans l’app", "svc": ["mobile"], "etat": "develop" },
         { "t": "La vallée mesurée", "d": "Huit points autour du sommet, couches basses comprises", "svc": ["backend"], "etat": "develop" },
         { "t": "Sommet au-dessus de la couche", "d": "Le score dit si le sommet émerge ; brouillard en vallée pris en compte", "svc": ["backend"], "etat": "develop" },
-        { "t": "Banc de recette", "d": "Comparaison avec des observations webcam et terrain", "svc": ["backend"], "etat": "doing" }
+        { "t": "Banc de vérité", "d": "Le score comparé automatiquement aux stations météo et aux webcams ; premières mesures à lancer", "svc": ["backend"], "etat": "develop" },
+        { "t": "Prévision plus juste", "d": "Vallée sur plusieurs mailles, sommet lu à sa vraie altitude, second modèle météo, observation du jour", "svc": ["backend"], "etat": "todo" },
+        { "t": "Fiabilité selon l’horizon", "d": "Score complet jusqu’à J+2, simple tendance au-delà", "svc": ["backend", "mobile"], "etat": "todo" }
       ]
     },
     {

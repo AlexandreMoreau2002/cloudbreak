@@ -1,0 +1,52 @@
+{
+ "grenoble": {
+  "jours": 30,
+  "creneaux_dispo": 90,
+  "creneaux_mer": 21,
+  "jours_mer_midi": 7,
+  "jours_mer_any": 10,
+  "jours_mer_2plus": 6,
+  "jours_cove_metar_seul": 11,
+  "seq": "MMm....m...........m..MM...MMM"
+ },
+ "chambery": {
+  "jours": 30,
+  "creneaux_dispo": 90,
+  "creneaux_mer": 14,
+  "jours_mer_midi": 5,
+  "jours_mer_any": 7,
+  "jours_mer_2plus": 4,
+  "jours_cove_metar_seul": 12,
+  "seq": "m.....M............m...M...MMM"
+ },
+ "annecy": {
+  "jours": 30,
+  "creneaux_dispo": 90,
+  "creneaux_mer": 10,
+  "jours_mer_midi": 4,
+  "jours_mer_any": 4,
+  "jours_mer_2plus": 3,
+  "jours_cove_metar_seul": 10,
+  "seq": ".......................M...MMM"
+ },
+ "geneve": {
+  "jours": 30,
+  "creneaux_dispo": 90,
+  "creneaux_mer": 23,
+  "jours_mer_midi": 9,
+  "jours_mer_any": 10,
+  "jours_mer_2plus": 8,
+  "jours_cove_metar_seul": 18,
+  "seq": "...................MmM.MMMMMMM"
+ },
+ "clermont": {
+  "jours": 30,
+  "creneaux_dispo": 90,
+  "creneaux_mer": 14,
+  "jours_mer_midi": 6,
+  "jours_mer_any": 6,
+  "jours_mer_2plus": 5,
+  "jours_cove_metar_seul": 8,
+  "seq": ".....M..............M.M....MMM"
+ }
+}

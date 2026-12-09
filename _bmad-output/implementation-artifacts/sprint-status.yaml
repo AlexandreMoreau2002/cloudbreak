@@ -188,6 +188,22 @@ development_status:
   epic-11-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────
+  # EPIC 12: Score fiable (condition de la prochaine MEP, depuis le 2026-12-08)
+  # Étude et découpage : docs/fiabilite-meteo/etude-epic-12/synthese.md
+  # Porte de MEP : 75 % de mers détectées, 85 % d'annonces justes (test + direct, par horizon)
+  # ─────────────────────────────────────────────────────────────
+  epic-12: in-progress
+  12-0-banc-verite: review  # backend #69 074ee54, mergé sur develop 2026-12-09 ; données à télécharger, protocole bi-hebdomadaire à écrire
+  12-1-vallee-multi-mailles: backlog  # formule : feu vert d'Alex requis
+  12-2-sommet-vraie-altitude: backlog  # formule
+  12-3-plafond-d7-inversion: backlog  # formule
+  12-4-second-modele-consensus: backlog  # formule
+  12-5-observation-du-jour-j0: backlog  # formule
+  12-6-affichage-selon-horizon: backlog  # contrat backend + mobile
+  12-7-recette-et-mep: backlog
+  epic-12-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
   # MAINTENANCE: Score hebdomadaire, cache et erreurs 429
   # Correctif transverse sans nouvelle story : résout les entrées TODO quota/cache/rafale.
   # PRs liées : backend #31, mobile #47, racine #3 (à merger dans cet ordre).

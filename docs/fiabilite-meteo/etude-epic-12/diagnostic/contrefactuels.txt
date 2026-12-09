@@ -1,0 +1,25 @@
+variante                                                   | mer continue | partielle | absente (FA) | bouchée (FA) | 175 h: high / high+med
+--------------------------------------------------------------------------------------------------------------------------------------------
+V1                                                         | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF1 sans contrôle nuages bas sommet (D4/D1)                | 2/2 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF2 sommet = HR profil vallée à l'altitude < 90 %          | 2/2 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF3a seuil HR 85 / T-Td 2.5                                | 1/1 sur 8    | 1/1 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF3b seuil HR 80 / T-Td 3                                  | 1/1 sur 8    | 1/1 sur 7 | 0/0 sur 17   | 0/0 sur 11   |  15 /  19  (jours-sommets alertés 6/35)
+CF4 + niveau 875 hPa                                       | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF5 haut = milieu des niveaux                              | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  20  (jours-sommets alertés 7/35)
+CF6 sans plafond D7 (T850-T2m)                             | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  19 /  24  (jours-sommets alertés 9/35)
+CF7 aucune inversion exigée                                | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  20 /  26  (jours-sommets alertés 10/35)
+CF8 vallée = maille basse la plus couverte                 | 2/2 sur 8    | 1/1 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  20 /  25  (jours-sommets alertés 9/35)
+CF9 couche = cloud_cover par niveau >= 50                  | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |   0 /   7  (jours-sommets alertés 4/35)
+CF10 seuil ciel clair 45 -> 30                             | 1/1 sur 8    | 0/0 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  15 /  22  (jours-sommets alertés 7/35)
+C1 = CF8 + CF6                                             | 3/3 sur 8    | 1/1 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  25 /  30  (jours-sommets alertés 10/35)
+C2 = CF8 + CF6 + CF2                                       | 4/4 sur 8    | 1/1 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  25 /  30  (jours-sommets alertés 10/35)
+C3 = C2 + 875 + HR85 + milieu                              | 4/4 sur 8    | 2/2 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  27 /  32  (jours-sommets alertés 11/35)
+C4 = CF8 + CF7 + CF2                                       | 5/6 sur 8    | 1/3 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  27 /  42  (jours-sommets alertés 15/35)
+C5 = CF8 + CF6 + CF1                                       | 4/4 sur 8    | 1/1 sur 7 | 0/1 sur 17   | 0/0 sur 11   |  25 /  30  (jours-sommets alertés 10/35)
+Format : high / (high ou medium) sur effectif. FA = fausse alerte.
+
+R0 repère banc (vallée>=55 & sommet<30)                    | 1 sur 8 | 1 sur 7 | 1 sur 17 | 0 sur 11 | 175 h alertes 27  (jours-sommets 10/35)
+R1 anneau (>=2 mailles basses>=55) + HR profil sommet<90   | 7 sur 8 | 2 sur 7 | 2 sur 17 | 2 sur 11 | 175 h alertes 49  (jours-sommets 15/35)
+R2 anneau (>=2 mailles basses>=55) + ccl sommet<30         | 4 sur 8 | 1 sur 7 | 0 sur 17 | 0 sur 11 | 175 h alertes 26  (jours-sommets 8/35)
+V0 (CSV contre-enquête, rejeu sommet seul) | 0/0 sur 8 | 0/0 sur 7 | 0/0 sur 17 | 0/0 sur 11
