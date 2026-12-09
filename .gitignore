@@ -3,7 +3,8 @@ _bmad/
 
 # Claude
 .claude/commands/*
-.claude/skills/
+.claude/skills/*
+!.claude/skills/verifier-score/
 .claude/worktrees/
 
 # OS
