@@ -16,8 +16,10 @@
 
 **La MEP attend l'Epic 12** (étude et découpage : [`docs/fiabilite-meteo/etude-epic-12/synthese.md`](docs/fiabilite-meteo/etude-epic-12/synthese.md)). Porte de MEP : au moins 75 % des mers détectées et 85 % d'annonces justes, par horizon (J0, J+1, J+2), sur le jeu de test et le direct seulement. **Ne soumettre aucun build mobile tiré de `develop`** avant la fin de l'Epic 12 (12.6 change encore le contrat).
 
-1. 12.0 banc de vérité : mergé (backend #69 `074ee54`). Captures réglage, validation et test faites, calibrage accepté (90 % d'accord avec la webcam). Premiers chiffres de V1 : réglage 26 % détectées / 81 % justes, validation 32 % / 75 % (doc 12.0, branche backend `docs/12-0-premiers-chiffres`, à pousser). Capture du matin et vérification lundi/jeudi planifiées (Mac allumé, app ouverte).
-2. 12.1 à 12.6 en cours en parallèle (2026-12-09), une session et un clone du backend par story dans `.parallel/12-N/` (règles : `.parallel/REGLES-COMMUNES.md`). Ensuite : combiner les branches, mesurer l'ensemble, puis 12.7 recette et MEP backend et mobile ensemble.
+1. 12.0 à 12.6 mergées sur `develop` le 2026-12-10 (backend `56740fe` : #70 à #76 ; mobile `1c5f1ce` : #74), pas en prod. Capture du matin et vérification lundi/jeudi planifiées (Mac allumé, app ouverte).
+2. Banc sur `develop` (score V1 seul) : réglage 34 % des mers détectées / 85 % d'annonces justes, validation 44 % / 75 %. **Porte non atteinte.** L'observation du jour (12.5, mesurée sur le banc seulement) combinée à V1 donne 76 % / 81 % et 82 % / 75 % : elle demande une source d'observation en production (compte Météo-France à créer, décision d'Alexandre). Le second modèle (12.4) reste un outil de banc.
+3. À trancher par Alexandre : compte Météo-France (seul blocage de la 12.5 en prod) ; capture AROME / ICON-D2 en plus ; deux étiquettes webcam à revoir (grenoble 2026-11-08 et 2026-11-09, 12 h).
+4. Ensuite : 12.7 recette sur le jeu de test et le direct, puis MEP backend et mobile ensemble.
 
 Restes de l'Epic 11 à trancher avant la MEP :
 - textes `low` : tous commencent par « Pas de nuages aujourd'hui », faux en V1 ; retirer `low.sunny_clear` ?

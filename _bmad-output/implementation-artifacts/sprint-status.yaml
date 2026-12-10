@@ -193,13 +193,13 @@ development_status:
   # Porte de MEP : 75 % de mers détectées, 85 % d'annonces justes (test + direct, par horizon)
   # ─────────────────────────────────────────────────────────────
   epic-12: in-progress
-  12-0-banc-verite: review  # backend #69 074ee54, mergé 2026-12-09 ; données capturées, calibrage accepté, protocole planifié ; doc des premiers chiffres à pousser
-  12-1-vallee-multi-mailles: in-progress  # 2026-12-09, session parallèle, clone .parallel/ ; feu vert formule donné
-  12-2-sommet-vraie-altitude: in-progress  # 2026-12-09, session parallèle, clone .parallel/ ; feu vert formule donné
-  12-3-plafond-d7-inversion: in-progress  # 2026-12-09, session parallèle, clone .parallel/ ; feu vert formule donné
-  12-4-second-modele-consensus: in-progress  # formule
-  12-5-observation-du-jour-j0: in-progress  # formule
-  12-6-affichage-selon-horizon: in-progress  # contrat backend + mobile
+  12-0-banc-verite: done  # backend #69 074ee54 + doc des premiers chiffres #70, mergés
+  12-1-vallee-multi-mailles: done  # backend #72, mergé 2026-12-10
+  12-2-sommet-vraie-altitude: done  # backend #73, mergé 2026-12-10
+  12-3-plafond-d7-inversion: done  # backend #71, mergé 2026-12-10
+  12-4-second-modele-consensus: done  # backend #75 56740fe, mergé 2026-12-10 ; consensus mesuré sur le banc seulement
+  12-5-observation-du-jour-j0: done  # backend #76, mergé 2026-12-10 ; banc seulement, prod bloquée par la source (compte Météo-France)
+  12-6-affichage-selon-horizon: done  # backend #74 + mobile #74, mergés 2026-12-10
   12-7-recette-et-mep: backlog
   epic-12-retrospective: optional
 

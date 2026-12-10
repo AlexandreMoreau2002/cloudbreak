@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09",
-  "resume": "Priorité n°1 : fiabiliser le score. La nouvelle prédiction (vallée mesurée, sommet au-dessus de la couche, plus de faux « Pas de nuages ») est sur develop, et le banc qui la compare aux observations réelles aussi. La mise en prod attend les corrections de l’Epic 12 et une mesure qui atteint le seuil fixé.",
+  "updated": "2026-12-10",
+  "resume": "Priorité n°1 : fiabiliser le score. La nouvelle prédiction (vallée mesurée, sommet au-dessus de la couche, plus de faux « Pas de nuages ») est sur develop, et le banc qui la compare aux observations réelles aussi. Les corrections de l’Epic 12 sont sur develop, mais la mesure n’atteint pas encore le seuil fixé : l’observation du jour l’approche et demande une source en production.",
   "envs": [
     {
       "nom": "Production",
@@ -15,14 +15,14 @@
       "nom": "Dev (develop)",
       "note": "Mergé, pas encore livré",
       "items": [
-        { "svc": "mobile", "version": "1.0.2 + score fiable", "etat": "dev", "detail": "nouvel affichage du score (Epic 11), pas encore publié" },
-        { "svc": "backend", "version": "1.2.0 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epic 11) et banc de vérité (12.0) ; incompatible avec l’app 1.0.2" },
+        { "svc": "mobile", "version": "1.0.2 + score fiable", "etat": "dev", "detail": "nouvel affichage du score et avertissement au-delà de J+2, pas encore publié" },
+        { "svc": "backend", "version": "1.2.0 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epics 11 et 12) et banc de vérité ; incompatible avec l’app 1.0.2" },
         { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.2.2, console branchée sur les sources de prod" }
       ]
     }
   ],
   "attention": [
-    { "niveau": "todo", "texte": "Score : pas de mise en prod avant la fin de l’Epic 12 (seuil : 75 % des mers détectées, 85 % d’annonces justes, jusqu’à J+2). Aucun build mobile tiré de develop d’ici là. Revoir aussi les textes « Pas de nuages »." },
+    { "niveau": "todo", "texte": "Score : pas de mise en prod avant le seuil (75 % des mers détectées, 85 % d’annonces justes, jusqu’à J+2). Aujourd’hui 34 à 44 % détectées ; l’observation du jour approche le seuil mais demande une source (compte Météo-France à décider). Aucun build mobile tiré de develop d’ici là." },
     { "niveau": "todo", "texte": "PostHog : dashboard en place ; compléter les parcours mesurés et séparer les données de test. Réception Sentry à vérifier." }
   ],
   "versions": [
@@ -79,9 +79,10 @@
         { "t": "Soleil seulement quand on voit le ciel", "d": "Nouvel affichage du score dans l’app", "svc": ["mobile"], "etat": "develop" },
         { "t": "La vallée mesurée", "d": "Huit points autour du sommet, couches basses comprises", "svc": ["backend"], "etat": "develop" },
         { "t": "Sommet au-dessus de la couche", "d": "Le score dit si le sommet émerge ; brouillard en vallée pris en compte", "svc": ["backend"], "etat": "develop" },
-        { "t": "Banc de vérité", "d": "Le score comparé automatiquement aux stations météo et aux webcams ; premières mesures à lancer", "svc": ["backend"], "etat": "develop" },
-        { "t": "Prévision plus juste", "d": "Vallée sur plusieurs mailles, sommet lu à sa vraie altitude, second modèle météo, observation du jour", "svc": ["backend"], "etat": "todo" },
-        { "t": "Fiabilité selon l’horizon", "d": "Score complet jusqu’à J+2, simple tendance au-delà", "svc": ["backend", "mobile"], "etat": "todo" }
+        { "t": "Banc de vérité", "d": "Le score comparé automatiquement aux stations météo et aux webcams", "svc": ["backend"], "etat": "develop" },
+        { "t": "Prévision plus juste", "d": "Vallée sur plusieurs mailles, sommet lu à sa vraie altitude, inversion jugée au-dessus de la couche", "svc": ["backend"], "etat": "develop" },
+        { "t": "Fiabilité selon l’horizon", "d": "Score complet jusqu’à J+2, simple tendance au-delà", "svc": ["backend", "mobile"], "etat": "develop" },
+        { "t": "Observation du jour", "d": "Le jour même, ce qu’on observe corrige la prévision ; mesuré, attend une source en production", "svc": ["backend"], "etat": "todo" }
       ]
     },
     {
@@ -144,7 +145,7 @@
     }
   ],
   "chantiers": [
-    { "nom": "Fiabilité du score", "fait": 5, "total": 6, "note": "Nouvelle formule sur develop ; reste l’étiquetage des cas observés" },
+    { "nom": "Fiabilité du score", "fait": 5, "total": 6, "note": "Corrections de l’Epic 12 sur develop ; seuil pas encore atteint" },
     { "nom": "Score et consultation", "fait": 5, "total": 6, "note": "Reste le message hors-saison" },
     { "nom": "Compte", "fait": 11, "total": 11 },
     { "nom": "Abonnement", "fait": 5, "total": 5 },
