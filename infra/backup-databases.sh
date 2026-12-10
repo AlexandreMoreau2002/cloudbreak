@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sauvegarde de TOUTES les bases du serveur (Postgres, MySQL, MariaDB).
+# Sauvegarde de TOUTES les bases du serveur (Postgres, MySQL, MariaDB, SQLite de flowcv).
 #
 # - Découverte automatique des conteneurs de bases (pas de liste ni de mot de passe en dur).
 # - Un fichier par base : <appName>-<base>-<horodatage UTC>.sql.gz (+ globals Postgres).
@@ -91,6 +91,43 @@ backup_mysql() {
   fi
 }
 
+backup_sqlite() {
+  # flowcv : base SQLite + PDF exportés dans le volume monté sur $FLOWCV_DATA_DIR.
+  # Copie cohérente par l'API backup de better-sqlite3 (sûre pendant les écritures), contrôle
+  # d'intégrité sur la copie, puis archive des fichiers du volume hors base.
+  local cid="$1" app="$2" dir dbs db name tmp out
+  dir=$(docker exec "$cid" sh -c 'echo "$FLOWCV_DATA_DIR"')
+  dbs=$(docker exec "$cid" sh -c 'ls "$1"/*.sqlite 2>/dev/null' _ "$dir") \
+    || { fail "$app : aucune base SQLite dans $dir"; return; }
+  while IFS= read -r db; do
+    [ -n "$db" ] || continue
+    name=$(basename "$db" .sqlite)
+    tmp="/tmp/backup-$name-$TS.sqlite"
+    out="$BACKUP_DIR/$app-$name-$TS.sqlite.gz"
+    if docker exec -e SRC="$db" -e DST="$tmp" "$cid" node -e '
+const D = require("/app/node_modules/better-sqlite3");
+new D(process.env.SRC, { readonly: true }).backup(process.env.DST).then(() => {
+  const r = new D(process.env.DST, { readonly: true }).pragma("integrity_check", { simple: true });
+  if (r !== "ok") { console.error(r); process.exit(1); }
+}).catch((e) => { console.error(e); process.exit(1); });' \
+       && docker exec "$cid" cat "$tmp" | store "$out" && [ "${PIPESTATUS[0]}" -eq 0 ]; then
+      log "OK sqlite $app/$name ($(stat -c %s "$out") octets)"; DUMPED=$((DUMPED + 1))
+      echo "$app $name sqlite $(sha256sum "$out" | cut -d' ' -f1) $(basename "$out")" >> "$MANIFEST"
+    else
+      rm -f "$out"; fail "sqlite $app/$name"
+    fi
+    docker exec "$cid" rm -f "$tmp" || true
+  done <<< "$dbs"
+  out="$BACKUP_DIR/$app-files-$TS.tar.gz"
+  if docker exec "$cid" tar -C "$dir" --exclude='*.sqlite' --exclude='*.sqlite-*' -cf - . | store "$out" \
+     && [ "${PIPESTATUS[0]}" -eq 0 ]; then
+    log "OK fichiers $app ($(stat -c %s "$out") octets)"; DUMPED=$((DUMPED + 1))
+    echo "$app files tar $(sha256sum "$out" | cut -d' ' -f1) $(basename "$out")" >> "$MANIFEST"
+  else
+    rm -f "$out"; fail "archive des fichiers $app"
+  fi
+}
+
 MANIFEST="$BACKUP_DIR/manifest-$TS.txt"
 [ "$DRY_RUN" -eq 1 ] && MANIFEST=/dev/null
 log "démarrage (dry_run=$DRY_RUN)"
@@ -100,6 +137,7 @@ while read -r cid name; do
   envs=$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$cid" 2>/dev/null)
   if grep -q '^PG_MAJOR=' <<< "$envs"; then kind=postgres
   elif grep -qE '^(MYSQL_MAJOR|MARIADB_MAJOR)=' <<< "$envs"; then kind=mysql
+  elif grep -q '^FLOWCV_DATA_DIR=' <<< "$envs"; then kind=sqlite
   else continue; fi
   DISCOVERED+=("$app")
   log "trouvé $kind : $app"
@@ -147,14 +185,16 @@ if [ "$DRY_RUN" -eq 0 ] && [ "$FAILED" -eq 0 ]; then
 fi
 
 if [ "$DRY_RUN" -eq 0 ] && [ "$FAILED" -eq 0 ]; then
-  find "$BACKUP_DIR" -maxdepth 1 \( -name '*.sql.gz' -o -name 'manifest-*.txt' \) -mtime +"$RETENTION_DAYS" -delete
+  find "$BACKUP_DIR" -maxdepth 1 \( -name '*.sql.gz' -o -name '*.sqlite.gz' -o -name '*.tar.gz' -o -name 'manifest-*.txt' \) -mtime +"$RETENTION_DAYS" -delete
   touch "$BACKUP_DIR/LAST_SUCCESS"
   log "terminé : $DUMPED dumps, rotation ${RETENTION_DAYS} j"
   heartbeat ""
+  /home/ubuntu/cloudbreak-cron-ping.sh backup ok "$DUMPED dumps" || true
   exit 0
 fi
 
 if [ "$DRY_RUN" -eq 1 ] && [ "$FAILED" -eq 0 ]; then log "dry-run terminé"; exit 0; fi
 log "terminé avec $FAILED erreur(s)" >&2
 [ "$DRY_RUN" -eq 0 ] && heartbeat "/fail"
+[ "$DRY_RUN" -eq 0 ] && { /home/ubuntu/cloudbreak-cron-ping.sh backup fail "$FAILED erreur(s)" || true; }
 exit 1

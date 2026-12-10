@@ -40,7 +40,7 @@ Imagine que tes bases de données sont des **cahiers** où tu écris tout.
 ## Ce qui est sauvegardé
 
 Le script **découvre lui-même** les bases (il regarde les conteneurs Docker qui ont `PG_MAJOR` ou `MYSQL_MAJOR` dans leur
-environnement). Un nouveau projet déployé par Dokploy est donc sauvegardé la nuit suivante, sans rien toucher.
+environnement, ou `FLOWCV_DATA_DIR` pour la SQLite de flowcv). Un nouveau projet déployé par Dokploy est donc sauvegardé la nuit suivante, sans rien toucher.
 
 | Base | Projet |
 |---|---|
@@ -57,6 +57,13 @@ Le projet Supabase est sur le plan **Free, qui n'a aucune sauvegarde automatique
 comptes. Le script se connecte par le pooler session IPv4 (`aws-0-eu-west-2.pooler.supabase.com`, port 5432) avec un mot de passe de
 base dédié (`/root/.restic/supabase.env`, 600), puis fait un `pg_dump` (client Postgres 17 via Docker). Le backend n'utilise pas ce
 mot de passe : il valide les JWT localement.
+
+| `compose-program-redundant-alarm-eg8nnx-server-1` | **flowcv** (SQLite + PDF exportés, ajouté le 2026-12-10) |
+
+flowcv n'a pas de serveur de base : tout tient dans un fichier SQLite et des PDF, dans le volume monté sur `FLOWCV_DATA_DIR`
+(`/data`). Le script repère le conteneur à cette variable. Il fait une copie cohérente de chaque `*.sqlite` avec l'API backup de
+better-sqlite3 (sûre même pendant une écriture), contrôle son intégrité (`integrity_check`), puis la range en
+`<conteneur>-flowcv-<horodatage>.sqlite.gz`. Les autres fichiers du volume (les PDF) partent dans `<conteneur>-files-<horodatage>.tar.gz`.
 
 Pas sauvegardé : Redis (cache météo et compteurs de quota, perdables).
 
@@ -86,7 +93,7 @@ Pas sauvegardé : Redis (cache météo et compteurs de quota, perdables).
 |---|---|---|
 | Repo | `infra/backup-databases.sh` | source du script principal |
 | Repo | `infra/offsite-backup.sh` | source du script hors site |
-| VPS | `/srv/scripts/backup-databases.sh` | script installé (cron `0 3 * * *`, via `sudo`) |
+| VPS | `/srv/scripts/backup-databases.sh` | script installé (sauvegarde précédente : `.bak-20261210`) (cron `0 3 * * *`, via `sudo`) |
 | VPS | `/srv/scripts/offsite-backup.sh` | copie hors site |
 | VPS | `/srv/scripts/backup.env` | `OFFSITE_CMD`, `HEARTBEAT_URL` (BetterStack) |
 | VPS | `/srv/scripts/expected-databases.txt` | bases qui doivent exister |

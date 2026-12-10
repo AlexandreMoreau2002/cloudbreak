@@ -74,6 +74,24 @@ Attendu : une seule erreur bénigne (`schema "public" already exists`) et le mê
 dont 2 avec mot de passe haché : les autres sont des comptes anonymes). Pour un vrai sinistre : restaurer ce dump dans un nouveau projet
 Supabase (`psql` sur sa base), puis pointer `SUPABASE_URL`, les clés et le JWKS du backend et du mobile sur ce nouveau projet.
 
+## Scénario 4 ter — restaurer flowcv (SQLite + PDF)
+
+```bash
+ssh vps-ovh-projets 'sudo bash -s' <<'EOF'
+R=$(mktemp -d /tmp/restore-flowcv.XXXX); mkdir $R/data
+gunzip -c $(ls -t /srv/backups/*eg8nnx*-flowcv-*.sqlite.gz | head -1) > $R/data/flowcv.sqlite
+tar -xzf $(ls -t /srv/backups/*eg8nnx*-files-*.tar.gz | head -1) -C $R/data
+chown -R 1000:1000 $R/data
+IMG=$(docker inspect -f '{{.Config.Image}}' compose-program-redundant-alarm-eg8nnx-server-1)
+docker run --rm --network none -v $R/data:/data:ro $IMG node -e 'const D=require("/app/node_modules/better-sqlite3");const d=new D("/data/flowcv.sqlite",{readonly:true});console.log(d.pragma("integrity_check",{simple:true}),d.prepare("select count(*) n from users").get().n,"comptes",require("fs").readdirSync("/data/exports").length,"PDF")'
+rm -rf $R
+EOF
+```
+
+Attendu : `ok`, puis le nombre de comptes et de PDF de la prod (2 comptes et 2 PDF le 2026-12-10, test fait aussi depuis la copie
+restic). Pour un vrai sinistre : arrêter le compose `flowcv-web`, vider le volume `compose-program-redundant-alarm-eg8nnx_flowcv-data`,
+y copier `flowcv.sqlite` et `exports/` (propriétaire 1000:1000), puis relancer.
+
 ## Scénario 5 — le script détecte un problème
 
 1. Arrêter temporairement un conteneur de base **de dev uniquement** (jamais la prod), ou retirer un nom de `expected-databases.txt`
