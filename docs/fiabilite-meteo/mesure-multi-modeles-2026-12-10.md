@@ -46,3 +46,16 @@ Pour détecter 75 % des mers, la justesse retombe vers 55 %.
 Toutes les pistes butent sur la même frontière : environ **50 % des mers détectées pour 75 % d'annonces justes**. Ni les seuils, ni les modèles plus fins, ni une formule qui combine tout ne la franchissent. L'information manquante n'est pas dans les prévisions disponibles : les nappes fines de vallée y sont mal représentées, quel que soit le modèle.
 
 Pistes restantes, à décider : redéfinir l'objectif de la release, ajouter une observation le jour même (`observation-j0-sources.md`), ou contrôler la qualité de la vérité du banc elle-même.
+
+## 4. Observation de la veille et du matin (2026-12-14)
+
+Mesure sur les seules étiquettes du banc, sans téléchargement.
+
+| Règle | Réglage | Validation |
+|---|---|---|
+| Mer la veille → annonce le lendemain (J+1) | 53 % / 40 % | 57 % / 41 % |
+| Mer l'avant-veille → annonce (J+2) | 36 % / 29 % | 44 % / 34 % |
+| Mer à 9 h → annonce pour 12 h et 15 h (J0) | 71 % / 73 % | 83 % / 67 % |
+| Quatre modèles + mer la veille (formule apprise, seuil 0,5) | 43 % / 71 % | 50 % / 76 % |
+
+La persistance n'aide pas à J+1 ni à J+2. L'observation du matin aide pour le jour même seulement. Réserve : ces étiquettes viennent des mêmes sources que la vérité du banc, ce qui avantage la règle J0.
