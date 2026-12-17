@@ -88,3 +88,21 @@ chambery,belvedere-du-revard,2026-12-13,12,summit_in_cloud,webcam,https://skapin
 chambery,belvedere-du-revard,2026-12-13,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/13/large/15-00.jpg,claude-2026-12-14,,vallée visible sous un plafond gris; lambeaux bas
 chambery,belvedere-du-revard,2026-12-14,9,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/14/large/09-00.jpg,claude-2026-12-14,,
 chambery,belvedere-du-revard,2026-12-14,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/14/large/12-00.jpg,claude-2026-12-14,,
+grenoble,moucherotte,2026-12-14,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/14/large/15-00.jpg,claude-2026-12-17,,vallée visible; quelques lambeaux bas dans le Grésivaudan
+grenoble,moucherotte,2026-12-15,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/15/large/09-00.jpg,claude-2026-12-17,,vallée visible sous une brume légère
+grenoble,moucherotte,2026-12-15,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/15/large/12-00.jpg,claude-2026-12-17,,
+grenoble,moucherotte,2026-12-15,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/15/large/15-00.jpg,claude-2026-12-17,,
+grenoble,moucherotte,2026-12-16,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/16/large/09-00.jpg,claude-2026-12-17,,vallée visible; nappes de brume au sol
+grenoble,moucherotte,2026-12-16,12,uncertain,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/16/large/12-00.jpg,claude-2026-12-17,,image absente (HTTP 403)
+grenoble,moucherotte,2026-12-16,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/16/large/15-00.jpg,claude-2026-12-17,,
+grenoble,moucherotte,2026-12-17,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/17/large/09-00.jpg,claude-2026-12-17,,vallée visible sous un plafond gris élevé
+grenoble,moucherotte,2026-12-17,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/17/large/12-00.jpg,claude-2026-12-17,,vallée visible sous un plafond gris élevé
+chambery,belvedere-du-revard,2026-12-14,15,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/14/large/15-00.jpg,claude-2026-12-17,,cas limite : mer partielle sur le lac; Chambéry visible
+chambery,belvedere-du-revard,2026-12-15,9,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/15/large/09-00.jpg,claude-2026-12-17,,
+chambery,belvedere-du-revard,2026-12-15,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/15/large/12-00.jpg,claude-2026-12-17,,
+chambery,belvedere-du-revard,2026-12-15,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/15/large/15-00.jpg,claude-2026-12-17,,cas limite : lac et ville visibles sous la brume; mer au loin vers le nord
+chambery,belvedere-du-revard,2026-12-16,9,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/16/large/09-00.jpg,claude-2026-12-17,,
+chambery,belvedere-du-revard,2026-12-16,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/16/large/12-00.jpg,claude-2026-12-17,,cas limite : mer sur le lac; Chambéry dégagé
+chambery,belvedere-du-revard,2026-12-16,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/16/large/15-00.jpg,claude-2026-12-17,,lac et ville visibles; mer au loin vers le nord
+chambery,belvedere-du-revard,2026-12-17,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/17/large/09-00.jpg,claude-2026-12-17,,
+chambery,belvedere-du-revard,2026-12-17,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/17/large/12-00.jpg,claude-2026-12-17,,
