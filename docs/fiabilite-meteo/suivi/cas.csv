@@ -97,6 +97,7 @@ grenoble,moucherotte,2026-12-16,12,uncertain,webcam,https://skaping.s3.gra.io.cl
 grenoble,moucherotte,2026-12-16,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/16/large/15-00.jpg,claude-2026-12-17,,
 grenoble,moucherotte,2026-12-17,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/17/large/09-00.jpg,claude-2026-12-17,,vallée visible sous un plafond gris élevé
 grenoble,moucherotte,2026-12-17,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/17/large/12-00.jpg,claude-2026-12-17,,vallée visible sous un plafond gris élevé
+grenoble,moucherotte,2026-12-17,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/17/large/15-00.jpg,claude-2026-12-21,,créneau oublié au passage du 2026-12-17
 chambery,belvedere-du-revard,2026-12-14,15,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/14/large/15-00.jpg,claude-2026-12-17,,cas limite : mer partielle sur le lac; Chambéry visible
 chambery,belvedere-du-revard,2026-12-15,9,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/15/large/09-00.jpg,claude-2026-12-17,,
 chambery,belvedere-du-revard,2026-12-15,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/15/large/12-00.jpg,claude-2026-12-17,,
@@ -106,3 +107,26 @@ chambery,belvedere-du-revard,2026-12-16,12,sea_visible_from_summit,webcam,https:
 chambery,belvedere-du-revard,2026-12-16,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/16/large/15-00.jpg,claude-2026-12-17,,lac et ville visibles; mer au loin vers le nord
 chambery,belvedere-du-revard,2026-12-17,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/17/large/09-00.jpg,claude-2026-12-17,,
 chambery,belvedere-du-revard,2026-12-17,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/17/large/12-00.jpg,claude-2026-12-17,,
+chambery,belvedere-du-revard,2026-12-17,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/17/large/15-00.jpg,claude-2026-12-21,,créneau oublié au passage du 2026-12-17
+grenoble,moucherotte,2026-12-18,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/18/large/09-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-18,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/18/large/12-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-18,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/18/large/15-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-19,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/19/large/09-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-19,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/19/large/12-00.jpg,claude-2026-12-21,,vallée visible sous averses
+grenoble,moucherotte,2026-12-19,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/19/large/15-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-20,9,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/20/large/09-00.jpg,claude-2026-12-21,,cas limite : bancs de mer dans le Grésivaudan; Grenoble en partie visible
+grenoble,moucherotte,2026-12-20,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/20/large/12-00.jpg,claude-2026-12-21,,cas limite : bancs de mer au pied du Vercors et dans le Grésivaudan; ville visible
+grenoble,moucherotte,2026-12-20,15,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/20/large/15-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-21,9,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/21/large/09-00.jpg,claude-2026-12-21,,
+grenoble,moucherotte,2026-12-21,12,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/lans-en-vercors/les-cretes/2026/12/21/large/12-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-18,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/18/large/09-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-18,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/18/large/12-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-18,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/18/large/15-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-19,9,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/19/large/09-00.jpg,claude-2026-12-21,,cas limite : gouttes sur l'objectif et averses; lac et vallée devinés
+chambery,belvedere-du-revard,2026-12-19,12,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/19/large/12-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-19,15,clear,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/19/large/15-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-20,9,uncertain,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/20/large/09-00.jpg,claude-2026-12-21,,image absente (HTTP 403)
+chambery,belvedere-du-revard,2026-12-20,12,sea_visible_from_summit,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/20/large/12-00.jpg,claude-2026-12-21,,mer fragmentée sur Chambéry et le lac
+chambery,belvedere-du-revard,2026-12-20,15,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/20/large/15-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-21,9,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/21/large/09-00.jpg,claude-2026-12-21,,
+chambery,belvedere-du-revard,2026-12-21,12,summit_in_cloud,webcam,https://skaping.s3.gra.io.cloud.ovh.net/grand-lac/revard/2026/12/21/large/12-00.jpg,claude-2026-12-21,,
