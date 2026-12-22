@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-22",
   "resume": "Priorité n°1 : fiabiliser le score. La nouvelle prédiction (vallée mesurée, sommet au-dessus de la couche, plus de faux « Pas de nuages ») est sur develop, et le banc qui la compare aux observations réelles aussi. Les corrections de l’Epic 12 sont sur develop, mais la mesure n’atteint pas encore le seuil fixé : l’observation du jour l’approche et demande une source en production.",
   "envs": [
     {
@@ -7,8 +7,8 @@
       "note": "Ce que les utilisateurs ont",
       "items": [
         { "svc": "mobile", "version": "1.0.2 (build 12)", "etat": "ok", "detail": "App Store, tag v1.0.2 ; réception PostHog confirmée" },
-        { "svc": "backend", "version": "1.2.0", "etat": "ok", "detail": "console admin ; événements PostHog reçus, Sentry à vérifier" },
-        { "svc": "ops", "version": "1.2.2", "etat": "ok", "detail": "pages légales à jour et console /admin" }
+        { "svc": "backend", "version": "1.2.1", "etat": "ok", "detail": "console admin avec liste des comptes ; événements PostHog reçus, Sentry à vérifier" },
+        { "svc": "ops", "version": "1.3.0", "etat": "ok", "detail": "pages légales à jour et console /admin, tableau des comptes" }
       ]
     },
     {
@@ -16,8 +16,8 @@
       "note": "Mergé, pas encore livré",
       "items": [
         { "svc": "mobile", "version": "1.0.2 + score fiable", "etat": "dev", "detail": "nouvel affichage du score et avertissement au-delà de J+2, pas encore publié" },
-        { "svc": "backend", "version": "1.2.0 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epics 11 et 12) et banc de vérité ; incompatible avec l’app 1.0.2" },
-        { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.2.2, console branchée sur les sources de prod" }
+        { "svc": "backend", "version": "1.2.1 + score fiable", "etat": "dev", "detail": "nouvelle formule du score (Epics 11 et 12) et banc de vérité ; incompatible avec l’app 1.0.2" },
+        { "svc": "ops", "version": "identique à la prod", "etat": "ok", "detail": "1.3.0, console branchée sur les sources de prod" }
       ]
     }
   ],
@@ -111,7 +111,8 @@
         { "t": "Surveillance étendue", "d": "Ops prod, dev, crons, métriques du serveur", "svc": ["backend", "ops"], "etat": "prod" },
         { "t": "Offrir Premium depuis la console", "d": "Recherche par email (v1 de la console)", "svc": ["ops", "backend"], "etat": "prod", "note": "En prod depuis la 1.1.0, avec journal d'audit." },
         { "t": "Compter aussi les utilisateurs sans compte", "d": "Console : utilisateurs (anonymes inclus), comptes et usage, 3 mesures séparées", "svc": ["ops", "backend"], "etat": "prod" },
-        { "t": "Console : rester connecté", "d": "Plus de faux « Accès refusé » ; la session se renouvelle toute seule", "svc": ["ops"], "etat": "prod" }
+        { "t": "Console : rester connecté", "d": "Plus de faux « Accès refusé » ; la session se renouvelle toute seule", "svc": ["ops"], "etat": "prod" },
+        { "t": "Console : voir les comptes et leur email", "d": "Tableau des inscrits : email, date, offre, sommets vus, dernière activité", "svc": ["ops", "backend"], "etat": "prod", "note": "En prod depuis le 2026-12-22, chaque consultation est journalisée." }
       ]
     },
     {

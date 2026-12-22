@@ -96,7 +96,25 @@ const OPS_DICT = [
   ["kpi.checks", "Checks aujourd\u2019hui", "Checks today"],
   ["kpi.avg7", "Moyenne 7 jours", "7-day average"],
   ["kpi.vs7", "vs 7 j", "vs 7 d"],
-  ["kpi.privacy", "Chiffres agr\xE9g\xE9s : aucun email ni identifiant n\u2019est affich\xE9.", "Aggregated figures: no email or identifier is shown."],
+  ["kpi.privacy", "Les emails sont des donn\xE9es personnelles : r\xE9serv\xE9s \xE0 l\u2019administrateur, chaque consultation est journalis\xE9e.", "Emails are personal data: administrator only, every view is logged."],
+  ["acc.title", "Comptes", "Accounts"],
+  ["acc.count", "63 comptes permanents", "63 permanent accounts"],
+  ["acc.count0", "Aucun compte permanent", "No permanent account"],
+  ["acc.email", "Email", "Email"],
+  ["acc.created", "Inscription", "Signed up"],
+  ["acc.provider", "Connexion", "Sign-in"],
+  ["acc.plan", "Offre", "Plan"],
+  ["acc.checks", "Sommets vus", "Peaks viewed"],
+  ["acc.last", "Derni\xE8re activit\xE9", "Last activity"],
+  ["acc.noEmail", "Email non renseign\xE9", "No email on file"],
+  ["acc.relay", "Adresse relais Apple", "Apple relay address"],
+  ["acc.free", "Gratuit", "Free"],
+  ["acc.trial", "Essai", "Trial"],
+  ["acc.more", "Afficher plus", "Show more"],
+  ["acc.shown", "5 sur 63 affich\xE9s", "5 of 63 shown"],
+  ["acc.empty", "Aucun compte pour le moment", "No account yet"],
+  ["acc.emptySub", "Les comptes appara\xEEtront ici d\xE8s la premi\xE8re inscription.", "Accounts will appear here after the first sign-up."],
+  ["acc.err", "Impossible de charger les comptes", "Could not load the accounts"],
   ["err.source", "Source indisponible", "Source unavailable"],
   ["err.retry", "R\xE9essayer", "Retry"],
   ["err.last", "Derni\xE8re donn\xE9e connue il y a 18 min", "Last known data 18 min ago"],
@@ -116,7 +134,7 @@ const OPS_DICT = [
   ["v1.searching", "Recherche\u2026", "Searching\u2026"],
   ["v1.audit", "Journal d\u2019audit", "Audit log"],
   ["v1.auditEmpty", "Aucune action pour le moment.", "No action yet."],
-  ["v1.noList", "Aucune liste d\u2019utilisateurs : la recherche se fait par adresse exacte.", "No user list: search by exact address only."],
+  ["v1.noList", "La recherche se fait par adresse exacte.", "Search by exact address only."],
   ["login.title", "Connexion", "Sign in"],
   ["login.sub", "Console d\u2019administration Cloudbreak.", "Cloudbreak admin console."],
   ["login.email", "Email", "Email"],
@@ -768,7 +786,30 @@ function OpsKpi({ lang, label, value, sub, loading, delta, spark, tall, mobile }
   if (loading) return /* @__PURE__ */ React.createElement(OpsCard, { as: "div", busy: t("state.loading"), style: { padding: 16 } }, /* @__PURE__ */ React.createElement(OpsSkel, { w: "55%", h: mobile ? 23 : 13 }), /* @__PURE__ */ React.createElement(OpsSkel, { w: "40%", h: 35, r: 8, style: { marginTop: 8 } }), /* @__PURE__ */ React.createElement(OpsSkel, { w: "50%", h: 15, style: { marginTop: 8 } }), tall && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(OpsSkel, { w: "60%", h: 14, style: { marginTop: 6 } }), /* @__PURE__ */ React.createElement(OpsSkel, { w: 96, h: 24, style: { marginTop: 6 } })));
   return /* @__PURE__ */ React.createElement(OpsCard, { as: "div", style: { padding: 16 } }, /* @__PURE__ */ React.createElement(OpsEyebrow, null, label), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 34, fontWeight: 700, letterSpacing: -0.8, marginTop: 8, lineHeight: 1.05 } }, value), delta && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, marginTop: 8, color: "var(--cb-txt2)" } }, /* @__PURE__ */ React.createElement("b", { style: { color: "var(--ops-ok)" } }, "\u25B2 ", delta), " ", t("kpi.vs7")), sub && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cb-txt2)", marginTop: 6 } }, sub), spark && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 8, fontSize: 12, color: "var(--cb-txt2)" } }, /* @__PURE__ */ React.createElement(OpsSpark, { vals: spark, w: 96, h: 24 }), t("trend.14d")));
 }
-function CBOpsUsers({ lang = "fr", dark = false, mobile = false, scn = "ok", tab: tab0 = "users", range: range0 = 30, offline }) {
+function OpsAccounts({ lang, mobile, state = "ok" }) {
+  const t = opsT(lang);
+  const fr = lang === "fr";
+  const d = (a, b) => fr ? a : b;
+  const rows = [
+    ["camille@example.com", d("22 d\xE9c. 2026", "Dec 22, 2026"), "Apple", "free", 2, d("22 d\xE9c. 2026", "Dec 22, 2026")],
+    ["x7k2m9@privaterelay.example", d("21 d\xE9c. 2026", "Dec 21, 2026"), "Apple", "trial", 5, d("22 d\xE9c. 2026", "Dec 22, 2026"), true],
+    ["noa.martin@example.com", d("18 d\xE9c. 2026", "Dec 18, 2026"), "Google", "premium", 9, d("21 d\xE9c. 2026", "Dec 21, 2026")],
+    [null, d("14 d\xE9c. 2026", "Dec 14, 2026"), "Apple", "free", 1, d("14 d\xE9c. 2026", "Dec 14, 2026")],
+    ["sacha@example.org", d("9 d\xE9c. 2026", "Dec 9, 2026"), "Email", "free", 0, d("Jamais", "Never")]
+  ];
+  const plan = (p) => p === "free" ? /* @__PURE__ */ React.createElement("span", { style: { color: "var(--cb-txt2)" } }, t("acc.free")) : /* @__PURE__ */ React.createElement("span", { style: { display: "inline-block", padding: "3px 10px", borderRadius: 999, background: "var(--cb-acc-soft)", border: "1px solid var(--cb-acc-glow)", fontSize: 12, fontWeight: 700 } }, p === "trial" ? t("acc.trial") : "Premium");
+  const email = (r) => /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React.createElement("div", { style: { fontWeight: r[0] ? 600 : 400, color: r[0] ? "var(--cb-txt1)" : "var(--cb-txt2)", overflowWrap: "anywhere" } }, r[0] || t("acc.noEmail")), r[6] && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12, color: "var(--cb-txt2)", marginTop: 2 } }, t("acc.relay")));
+  const th = { textAlign: "left", fontSize: 12, fontWeight: 600, color: "var(--cb-txt2)", padding: "0 12px 10px 0", whiteSpace: "nowrap" };
+  const td = { padding: "12px 12px 12px 0", borderTop: "1px solid var(--cb-bord)", fontSize: 13.5, verticalAlign: "middle" };
+  const num = { textAlign: "right", fontVariantNumeric: "tabular-nums" };
+  const head = /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 14 } }, /* @__PURE__ */ React.createElement("h2", { style: { margin: 0, fontSize: 18, fontWeight: 700 } }, t("acc.title")), state === "ok" && /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12.5, color: "var(--cb-txt2)" } }, t("acc.count")));
+  if (state === "load") return /* @__PURE__ */ React.createElement(OpsCard, { busy: t("state.loading") }, head, [0, 1, 2, 3, 4].map((i) => /* @__PURE__ */ React.createElement(OpsSkel, { key: i, h: mobile ? 64 : 24, style: { marginTop: i ? 18 : 0 } })));
+  if (state === "empty") return /* @__PURE__ */ React.createElement(OpsCard, null, head, /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "empty", title: t("acc.empty"), sub: t("acc.emptySub") }));
+  if (state === "error") return /* @__PURE__ */ React.createElement(OpsCard, null, head, /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "source", src: "Backend", title: t("acc.err"), last: false }));
+  const list = mobile ? /* @__PURE__ */ React.createElement("ul", { style: { listStyle: "none", margin: 0, padding: 0 } }, rows.map((r, i) => /* @__PURE__ */ React.createElement("li", { key: i, style: { padding: "13px 0", borderTop: "1px solid var(--cb-bord)", fontSize: 14 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 } }, email(r), /* @__PURE__ */ React.createElement("div", { style: { flexShrink: 0 } }, plan(r[3]))), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 12.5, color: "var(--cb-txt2)", marginTop: 6, lineHeight: 1.5 } }, t("acc.created"), " ", r[1], " \xB7 ", r[2], /* @__PURE__ */ React.createElement("br"), r[4], " ", fr ? r[4] > 1 ? "sommets vus" : "sommet vu" : r[4] === 1 ? "peak viewed" : "peaks viewed", r[4] ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 ", t("acc.last"), " ", r[5]) : null)))) : /* @__PURE__ */ React.createElement("table", { style: { width: "100%", borderCollapse: "collapse" } }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, ["email", "created", "provider", "plan", "checks", "last"].map((k) => /* @__PURE__ */ React.createElement("th", { key: k, scope: "col", style: { ...th, ...k === "checks" ? { ...num, paddingRight: 32 } : {} } }, t("acc." + k))))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((r, i) => /* @__PURE__ */ React.createElement("tr", { key: i }, /* @__PURE__ */ React.createElement("td", { style: { ...td, width: "36%" } }, email(r)), /* @__PURE__ */ React.createElement("td", { style: td }, r[1]), /* @__PURE__ */ React.createElement("td", { style: td }, r[2]), /* @__PURE__ */ React.createElement("td", { style: td }, plan(r[3])), /* @__PURE__ */ React.createElement("td", { style: { ...td, ...num, paddingRight: 32 } }, r[4]), /* @__PURE__ */ React.createElement("td", { style: td }, r[5])))));
+  return /* @__PURE__ */ React.createElement(OpsCard, null, head, list, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--cb-bord)", paddingTop: 14, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12.5, color: "var(--cb-txt2)" } }, t("acc.shown")), /* @__PURE__ */ React.createElement("button", { type: "button", style: { height: 40, padding: "0 18px", borderRadius: 12, border: "1px solid var(--cb-bord)", background: "var(--cb-surf)", color: "var(--cb-txt1)", fontFamily: "var(--cb-font)", fontSize: 13.5, fontWeight: 700, cursor: "pointer" } }, t("acc.more"))));
+}
+function CBOpsUsers({ lang = "fr", dark = false, mobile = false, scn = "ok", accounts, tab: tab0 = "users", range: range0 = 30, offline }) {
   const t = opsT(lang);
   const [tab, setTab] = React.useState(tab0);
   const [range, setRange] = React.useState(String(range0));
@@ -784,7 +825,7 @@ function CBOpsUsers({ lang = "fr", dark = false, mobile = false, scn = "ok", tab
     [t("kpi.trial"), "4", null, "+1"],
     [t("kpi.checks"), "212", `${t("kpi.avg7")} : 187`, "+25", opsSeries("usage", 14)]
   ];
-  return /* @__PURE__ */ React.createElement(OpsFrame, { lang, dark, mobile, active: "users", offline }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 14 } }, down ? /* @__PURE__ */ React.createElement(OpsCard, null, /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "source", src: "Backend", title: t("err.backend"), sub: t("err.backendSub") })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: mobile ? "1fr 1fr" : "repeat(3, 1fr)", gap: 12 } }, k.map(([l, v, s, d, sp], i) => /* @__PURE__ */ React.createElement(OpsKpi, { key: i, lang, label: l, value: m.empty ? "0" : v, sub: m.empty ? null : s, delta: m.empty ? null : d, spark: m.empty ? null : sp, tall: !!sp, mobile, loading: m.pend.users }))), /* @__PURE__ */ React.createElement(OpsCard, { busy: m.pend.users ? t("state.loading") : void 0 }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("h2", { style: { margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" } }, tab === "users" ? t("chart.users") : t("chart.usage"), !m.pend.users && /* @__PURE__ */ React.createElement(OpsStamp, { lang, src: "Backend" })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement(OpsSegmented, { label: t("chart.series"), small: true, mobile, value: tab, onChange: setTab, options: [["users", t("chart.users")], ["usage", t("chart.usage")]] }), /* @__PURE__ */ React.createElement(OpsSegmented, { label: t("chart.period"), small: true, mobile, value: range, onChange: setRange, options: [["30", t("chart.d30")], ["90", t("chart.d90")]] }))), m.pend.users ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(OpsSkel, { h: mobile ? 160 : 210, r: 12, style: { marginTop: 16 } }), /* @__PURE__ */ React.createElement(OpsSkel, { w: "70%", h: mobile ? 24 : 14, style: { marginTop: 10 } })) : m.empty ? /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "empty", title: t("empty.title"), sub: t("empty.sub"), style: { marginTop: 16 } }) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement(OpsChart, { vals, h: mobile ? 160 : 210, lang, summary: opsChartSummary(t, tab, vals) })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10, fontSize: 12, color: "var(--cb-txt2)" } }, /* @__PURE__ */ React.createElement(OpsGlyph, { name: "info", size: 14 }), t("chart.note"))))), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, fontSize: 12.5, color: "var(--cb-txt2)", alignItems: "center", padding: "0 4px" } }, /* @__PURE__ */ React.createElement(OpsGlyph, { name: "lock", size: 14 }), t("kpi.privacy"))));
+  return /* @__PURE__ */ React.createElement(OpsFrame, { lang, dark, mobile, active: "users", offline }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 14 } }, down ? /* @__PURE__ */ React.createElement(OpsCard, null, /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "source", src: "Backend", title: t("err.backend"), sub: t("err.backendSub") })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: mobile ? "1fr 1fr" : "repeat(3, 1fr)", gap: 12 } }, k.map(([l, v, s, d, sp], i) => /* @__PURE__ */ React.createElement(OpsKpi, { key: i, lang, label: l, value: m.empty ? "0" : v, sub: m.empty ? null : s, delta: m.empty ? null : d, spark: m.empty ? null : sp, tall: !!sp, mobile, loading: m.pend.users }))), /* @__PURE__ */ React.createElement(OpsCard, { busy: m.pend.users ? t("state.loading") : void 0 }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("h2", { style: { margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" } }, tab === "users" ? t("chart.users") : t("chart.usage"), !m.pend.users && /* @__PURE__ */ React.createElement(OpsStamp, { lang, src: "Backend" })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement(OpsSegmented, { label: t("chart.series"), small: true, mobile, value: tab, onChange: setTab, options: [["users", t("chart.users")], ["usage", t("chart.usage")]] }), /* @__PURE__ */ React.createElement(OpsSegmented, { label: t("chart.period"), small: true, mobile, value: range, onChange: setRange, options: [["30", t("chart.d30")], ["90", t("chart.d90")]] }))), m.pend.users ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(OpsSkel, { h: mobile ? 160 : 210, r: 12, style: { marginTop: 16 } }), /* @__PURE__ */ React.createElement(OpsSkel, { w: "70%", h: mobile ? 24 : 14, style: { marginTop: 10 } })) : m.empty ? /* @__PURE__ */ React.createElement(OpsState, { lang, kind: "empty", title: t("empty.title"), sub: t("empty.sub"), style: { marginTop: 16 } }) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement(OpsChart, { vals, h: mobile ? 160 : 210, lang, summary: opsChartSummary(t, tab, vals) })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginTop: 10, fontSize: 12, color: "var(--cb-txt2)" } }, /* @__PURE__ */ React.createElement(OpsGlyph, { name: "info", size: 14 }), t("chart.note"))))), /* @__PURE__ */ React.createElement(OpsAccounts, { lang, mobile, state: accounts || (m.pend.users ? "load" : m.empty ? "empty" : "ok") }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, fontSize: 12.5, color: "var(--cb-txt2)", alignItems: "center", padding: "0 4px" } }, /* @__PURE__ */ React.createElement(OpsGlyph, { name: "lock", size: 14 }), t("kpi.privacy"))));
 }
 function CBOpsGrantV1({ lang = "fr", dark = false, mobile = false, step = "result" }) {
   const t = opsT(lang);
@@ -1117,14 +1158,15 @@ const SECTIONS = [
     id: "users",
     fr: "Utilisateurs",
     en: "Users",
-    subFr: "Chiffres agr\xE9g\xE9s, aucune donn\xE9e personnelle.",
-    subEn: "Aggregated figures, no personal data.",
+    subFr: "Chiffres agr\xE9g\xE9s et tableau des comptes avec email, r\xE9serv\xE9 \xE0 l\u2019administrateur.",
+    subEn: "Aggregated figures and the accounts table with emails, administrator only.",
     arts: [
-      ["USR-01", "Desktop", "Desktop", D, 900, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l })],
-      ["USR-02", "Mobile sombre", "Mobile dark", M, 1140, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, dark: true, mobile: true })],
+      ["USR-01", "Desktop", "Desktop", D, 1240, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l })],
+      ["USR-02", "Mobile sombre", "Mobile dark", M, 1800, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, dark: true, mobile: true })],
       ["USR-03", "Backend injoignable \xB7 mobile", "Backend unreachable \xB7 mobile", M, 520, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, mobile: true, scn: "bad" })],
-      ["USR-04", "Chargement \xB7 desktop", "Loading \xB7 desktop", D, 900, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, scn: "load" })],
-      ["USR-05", "\xC9tat vide \xB7 desktop", "Empty state \xB7 desktop", D, 700, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, scn: "empty" })]
+      ["USR-04", "Chargement \xB7 desktop", "Loading \xB7 desktop", D, 1140, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, scn: "load" })],
+      ["USR-05", "\xC9tat vide \xB7 desktop", "Empty state \xB7 desktop", D, 900, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, scn: "empty" })],
+      ["USR-06", "Comptes injoignables \xB7 desktop", "Accounts unreachable \xB7 desktop", D, 990, (l) => /* @__PURE__ */ React.createElement(CBOpsUsers, { lang: l, accounts: "error" })]
     ]
   },
   {

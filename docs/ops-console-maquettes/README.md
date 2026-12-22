@@ -47,6 +47,7 @@ Ouvrir `index.html` dans un navigateur (nécessite Internet : React et les polic
 | `USR-03` | Backend injoignable · mobile |
 | `USR-04` | Chargement · desktop |
 | `USR-05` | État vide · desktop |
+| `USR-06` | Comptes injoignables · desktop |
 | `NAV-01` | Préférences et déconnexion · mobile |
 | `TST-01` | Toasts · desktop |
 | `TST-02` | Toasts · mobile |

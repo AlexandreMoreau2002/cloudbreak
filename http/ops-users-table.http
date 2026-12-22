@@ -1,0 +1,23 @@
+### Tableau des comptes (console ops)
+# adminToken : jeton de session d'un compte admin. Ne jamais le committer.
+@baseUrl = https://api.cloudbreak-app.com
+@adminToken = {{$dotenv ADMIN_JWT}}
+
+### 1. Première page (200)
+GET {{baseUrl}}/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+
+### 2. Page suivante (200)
+GET {{baseUrl}}/api/v1/admin/users?limit=50&offset=50
+Authorization: Bearer {{adminToken}}
+
+### 3. Sans jeton (403)
+GET {{baseUrl}}/api/v1/admin/users
+
+### 4. Limite trop grande (422)
+GET {{baseUrl}}/api/v1/admin/users?limit=101
+Authorization: Bearer {{adminToken}}
+
+### 5. Offset négatif (422)
+GET {{baseUrl}}/api/v1/admin/users?offset=-1
+Authorization: Bearer {{adminToken}}

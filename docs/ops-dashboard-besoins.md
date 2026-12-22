@@ -33,7 +33,7 @@
 1. **Utilisateurs** : Alex seul, un rôle admin unique.
 2. **Emails** : alertes natives BetterStack / Sentry. Digest hebdo des KPIs plus tard. Aucun email vers les utilisateurs depuis ops.
 3. **Environnements** : **prod uniquement** (décision d'Alex du 2026-11-16, qui remplace « dev + prod avec un switch »). Le dev n'est ni surveillé ni affiché : pas de moniteur, pas de switch, pas de bandeau.
-4. **Emails utilisateurs** : recherche par email seulement, pas de liste, audit de chaque consultation (v1, story 10.5).
+4. **Emails utilisateurs** : recherche par email exact (v1, story 10.5) et, depuis la décision d'Alex du 2026-12-22 qui remplace « pas de liste », tableau des comptes permanents avec leur email. Chaque consultation est journalisée.
 5. **Périmètre v0** : santé, versions, KPIs issus de la DB (utilisateurs, abonnements actifs/essai, checks/jour), crons et sauvegardes via heartbeats, métriques serveur.
 
 ### Points tranchés (6 à 9)
@@ -67,7 +67,7 @@
 - **Grafana ou tout stack métriques self-hosted**, graphes de latence P50/P95/P99 et req/min de l'ancienne 1.6.
 - **Clé API Dokploy dans ops** (ni `application.one`, ni redeploy depuis l'UI).
 - **Emails vers les utilisateurs** depuis ops (l'envoi applicatif depuis le backend est abandonné ; Brevo SMTP ne sert qu'à Supabase Auth).
-- **Liste d'utilisateurs** : jamais de listing, de pagination ni d'export. Uniquement une recherche par email exacte, en v1.
+- **Export et recherche partielle d'utilisateurs** : aucun export, aucune recherche par morceau d'email. La liste paginée des comptes permanents est autorisée depuis le 2026-12-22 (admin seul, consultation journalisée).
 - **Recréer les écrans PostHog / Sentry / BetterStack** : le dashboard affiche un résumé et un lien. Le branchement réel de PostHog et Sentry reste la **story 1.8**, indépendante.
 - Multi-admin, rôles fins, gestion d'équipe.
 - Rappels / digest hebdo des KPIs (plus tard, via un cron existant, sans email vers les utilisateurs).
@@ -92,7 +92,7 @@
 | Risque | Gravité | Mitigation |
 |---|---|---|
 | **Concentration de secrets** : un seul compte admin donne accès à KPIs, audit et (en v1) l'octroi de Premium. Un JWT admin volé est une prise de contrôle. | Haute | Double verrou (claim + allowlist UUID), lecture seule en v0, journal d'audit, tokens courts, aucun secret BetterStack/GitHub côté navigateur (appels faits par le backend). |
-| **RGPD et email** : la règle actuelle est « l'email n'est jamais exposé ni loggé ». La recherche par email (v1) y déroge. | Haute | Reportée en v1. Exception écrite à consigner dans `backend/docs/security.md` et la politique de confidentialité si nécessaire ; recherche exacte seulement, jamais de liste, **audit de chaque consultation** (qui, quand, quel utilisateur, jamais l'email en clair dans les logs applicatifs). |
+| **RGPD et email** : la règle actuelle est « l'email n'est jamais exposé ni loggé ». La recherche par email (v1) y déroge. | Haute | Reportée en v1. Exception écrite à consigner dans `backend/docs/security.md` et la politique de confidentialité si nécessaire ; recherche exacte et, depuis le 2026-12-22, liste paginée des comptes réservée à l'admin, sans export, **audit de chaque consultation** (qui, quand, quel utilisateur, jamais l'email en clair dans les logs applicatifs). |
 | **Couplage avec le site légal** : `ops/` est public et critique (CGU, confidentialité exigées par Apple, AASA Universal Links, `/sommet/[slug]`). Un déploiement raté de l'admin casserait ça. | Haute | Code `admin` isolé (aucun import depuis le site légal), middleware en liste blanche stricte, e2e Playwright sur les pages légales et l'AASA dans la CI, déploiement dev d'abord. |
 | **VPS partagé = point de défaillance unique** : dev et prod, plus Quest / Snoroc / ESTER, sur 2 vCPU / 3,7 Go. | Haute | L'uptime et les alertes sont externes (BetterStack) ; le dashboard lui-même est un service du VPS et peut tomber avec lui, d'où « alertes d'abord ». |
 | **Sauvegardes sur la même machine** : `/srv/backups`, rétention 14 jours, même disque que les bases. | Moyenne (traité le 2026-11-18) | **Copie hors site chiffrée en place** (restic vers un bucket OVH S3, Gravelines) ; la console surveille qu'elle s'est faite (heartbeat de sauvegarde, qui n'est envoyé qu'après la copie hors site) et que son **coût** reste sous un seuil (alerte de consommation OVH). Détail : `docs/sauvegardes/`. |
